@@ -1,0 +1,1963 @@
+Event Ticket Booking System Incubyte Assessment.pdf
+PDF
+
+AdityaNSatapathy - Latest Resume.pdf
+PDF
+Thinking
+ 
+See This go through it very deeply and propely And tell me how to what to do as I am a java developer(See My resume What my tech Stack)
+Incubyte Assessment — Detailed Review and Recommended Approach
+I have reviewed both PDFs: the Event Ticket Booking System assessment and your latest resume.
+
+My main recommendation is this: approach this as a backend-focused full-stack engineering assessment, not simply as a project-building exercise. The company is evaluating your ability to understand requirements, design APIs, manage database transactions, write tests before implementation, use Git properly, and build a working frontend.
+
+There is one important issue we need to resolve before you start coding: the assessment does not list Java or Spring Boot as an accepted backend technology.
+
+1. What the assessment actually requires
+The assignment is a TDD Kata for an Event Ticket Booking System. It has five major areas:
+
+Area
+
+What Incubyte expects
+
+Backend
+
+REST APIs, authentication, authorization, event management and booking
+
+Database
+
+A persistent database; in-memory storage is not accepted
+
+Frontend
+
+React SPA using HTML5, CSS3 and Tailwind
+
+Testing
+
+Test-Driven Development with a visible Red-Green-Refactor process
+
+Engineering workflow
+
+Git commits, AI transparency, README, test report and prompt history
+
+The assessment allows Node.js/TypeScript, Python or Ruby for the backend. It specifically names PostgreSQL, MongoDB and SQLite as database examples. Java is not included in the permitted backend choices. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+The frontend is not optional: React, HTML5, CSS3 and Tailwind are explicitly required. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+My advice: Ask the recruiter whether Java Spring Boot is permitted as an exception. Do not assume it is. If they say no, choose one of the listed backend technologies. Submitting a Spring Boot backend without approval creates an avoidable risk of failing a mandatory requirement.
+
+2. Your actual technical stack, according to your resume
+SOURCE: YOUR LATEST RESUME
+
+Technology
+
+Your stated level / experience
+
+Core Java, OOP, Collections
+
+Foundational knowledge
+
+JDBC, Servlets, JSP
+
+Listed
+
+Hibernate
+
+Basics
+
+Spring Boot
+
+Basics
+
+JavaScript ES6+, DOM, functions
+
+Listed
+
+HTML5, CSS3, Bootstrap
+
+Listed
+
+SQL, PostgreSQL
+
+Listed
+
+Python, C
+
+Basic / listed
+
+Data structures
+
+Arrays, Strings, ArrayList, LinkedList, Stack, Queue, Trees
+
+Git
+
+Basics
+
+Your resume does not currently list React, Tailwind, Node.js, JWT implementation or a testing framework. 
+AdityaNSatapathy - Latest Resume(2).pdf
+
+What this means
+You already have a useful foundation:
+
+Java gives you programming fundamentals, OOP and an understanding of backend logic.
+
+SQL and PostgreSQL give you a head start on the database side.
+
+JavaScript gives you a starting point for Node.js and React.
+
+Your Spring Boot learning gives you a useful understanding of controllers, services, APIs and layered architecture.
+
+You are not starting from zero. However, you should not present yourself as already experienced in React, Node.js or automated testing when those are not listed in your resume.
+
+3. The stack I recommend
+Recommended if Java is not approved
+Event Ticket Booking System
+SUGGESTED TECHNOLOGY ARCHITECTURE
+
+Frontend — React + Tailwind CSS
+
+HTML5 · CSS3 · JavaScript
+
+REST API requests
+
+Backend — Node.js + Express
+
+JWT · Authentication · Authorization · Business Logic
+
+SQL queries and transactions
+
+Database — PostgreSQL
+
+Users · Events · Bookings
+
+Testing
+
+Jest
+Supertest
+React Testing Library
+Suggested testing tools; the assessment does not mandate particular testing libraries.
+
+Why this combination?
+
+Your resume already includes JavaScript and PostgreSQL. Node.js lets you use JavaScript on the backend as well as the frontend, avoiding the need to learn an entirely different programming language for this assessment.
+
+I would initially use JavaScript with Express rather than adding TypeScript immediately. That keeps the learning curve manageable while you concentrate on API design, database transactions and TDD.
+
+4. Understand the application before writing code
+I would divide the system into three major modules.
+
+A. Authentication and user management
+There are two roles:
+
+Feature
+
+Normal user
+
+Admin
+
+Register and log in
+
+Yes
+
+Seeded/admin account
+
+View upcoming events
+
+Yes
+
+Yes
+
+Search events
+
+Yes
+
+Yes
+
+Book tickets
+
+Yes
+
+No special admin requirement stated
+
+View own bookings
+
+Yes
+
+Only their own bookings
+
+Cancel own bookings
+
+Yes
+
+Only their own bookings
+
+Create events
+
+No
+
+Yes
+
+Update events
+
+No
+
+Yes
+
+Delete events
+
+No
+
+Yes
+
+Add seats
+
+No
+
+Yes
+
+Use JWT authentication and role-based authorization. Store hashed passwords, never plain-text passwords. Do not let someone register themselves as an admin through the public registration form.
+
+One detail: the assessment groups event endpoints under Events (Protected), so I would require authentication for those endpoints unless the recruiter clarifies otherwise. The administrative write operations must be admin-only. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+B. Event management
+Each event needs:
+
+Field
+
+Purpose
+
+id
+
+Unique database identifier
+
+event_code
+
+Unique business identifier
+
+name
+
+Event name
+
+venue
+
+Event location
+
+category
+
+Concert, sports, theatre, conference, etc.
+
+date/time
+
+Event start
+
+ticket_price
+
+Price per ticket
+
+seats_available
+
+Current available seats
+
+Admin functionality:
+
+Create an event.
+
+Update event details.
+
+Delete an event.
+
+Add more available seats.
+
+User functionality:
+
+View upcoming events.
+
+Search by name and venue.
+
+Filter by category.
+
+Filter by date range.
+
+Filter by price range.
+
+Important: Enforce event-code uniqueness in PostgreSQL as well as in backend validation. A validation check alone is not sufficient when two requests arrive at the same time.
+
+C. Ticket booking and cancellation
+This is the most important module in the assessment.
+
+Consider this example:
+
+Example: Concert booking
+
+Available seats
+
+100
+
+Ticket price
+
+₹500
+
+User requests
+
+3 tickets
+
+Total booking amount
+
+₹1,500
+Remaining seats
+
+97
+
+The application must store a booking containing the user, event, ticket count, total price, booking date/time and status. Importantly, the price must be based on the event's ticket price at the time of booking, not a price supplied by the frontend. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+The rules you must implement are:
+
+Ticket count must be a whole number of at least one.
+
+A user cannot book more tickets than available seats.
+
+An event that has already started cannot be booked.
+
+An invalid booking must not change the available seat count.
+
+Only the booking's owner can cancel it.
+
+Cancellation is allowed only before the event starts.
+
+Cancellation restores the seats.
+
+The same booking cannot be cancelled twice.
+
+These are not just frontend validations. The backend must enforce every rule.
+
+5. Database design I recommend
+Use three main tables.
+
+USERS
+
+id · name · email · password_hash · role
+
+One user can have many bookings
+BOOKINGS
+
+id · user_id · event_id · tickets · ticket_price_at_booking · total_price · booked_at · status
+
+Many bookings can refer to one event
+EVENTS
+
+id · event_code · name · venue · category · starts_at · ticket_price · seats_available
+
+The relationships are:
+
+USERS → BOOKINGS: One-to-Many.
+
+EVENTS → BOOKINGS: One-to-Many.
+
+BOOKINGS → USERS: Many-to-One.
+
+BOOKINGS → EVENTS: Many-to-One.
+
+Use primary keys, foreign keys, unique constraints and appropriate validation constraints.
+
+I recommend storing event date/time as a PostgreSQL timestamp with time zone, and handling ticket prices with a decimal-safe representation rather than ordinary floating-point calculations.
+
+The critical backend engineering issue: preventing overselling
+Imagine two users simultaneously attempt to book the final two seats.
+
+A naive implementation might do this:
+
+Read available seats.
+
+Check whether enough seats exist.
+
+Subtract the requested amount.
+
+Save the booking.
+
+Both users could read the same availability before either update is saved. This could lead to overselling.
+
+Use a database transaction and an atomic conditional update instead:
+
+UPDATE events
+SET seats_available = seats_available - $1
+WHERE id = $2
+  AND seats_available >= $1
+  AND starts_at > NOW()
+RETURNING id, ticket_price;
+
+If no row is returned, the booking must fail. Otherwise, insert the booking using the returned ticket price and commit the transaction.
+
+The seat decrement and booking insertion must succeed together. If booking insertion fails, roll back the seat update.
+
+For cancellation, lock or conditionally update the booking so that only one successful cancellation can restore its tickets. This is the type of implementation detail that demonstrates genuine backend engineering.
+
+6. API endpoints you need to build
+The assessment provides these endpoints, so use them rather than inventing an entirely different API design. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+Method
+
+Endpoint
+
+Responsibility
+
+POST
+
+/api/auth/register
+
+Register user
+
+POST
+
+/api/auth/login
+
+Authenticate user
+
+POST
+
+/api/events
+
+Create event — Admin
+
+GET
+
+/api/events
+
+List upcoming events
+
+GET
+
+/api/events/search
+
+Search and filter events
+
+PUT
+
+/api/events/:id
+
+Update event — Admin
+
+DELETE
+
+/api/events/:id
+
+Delete event — Admin
+
+POST
+
+/api/events/:id/book
+
+Book tickets
+
+POST
+
+/api/events/:id/add-seats
+
+Add seats — Admin
+
+GET
+
+/api/bookings/me
+
+Get logged-in user's bookings
+
+POST
+
+/api/bookings/:id/cancel
+
+Cancel own booking
+
+For event search, use query parameters such as:
+
+/api/events/search?name=concert
+/api/events/search?category=sports
+/api/events/search?venue=stadium
+/api/events/search?from=2026-12-15&to=2026-12-30
+/api/events/search?minPrice=200&maxPrice=1000
+You can support combined filters as well.
+
+Use appropriate HTTP status codes and consistent error responses. For example, return an authentication error for missing credentials, an authorization error for forbidden admin actions, and a conflict response for duplicate event codes or insufficient seats.
+
+7. The most important part: TDD — Test-Driven Development
+This is where I would spend considerable attention.
+
+The assessment explicitly expects you to write tests before implementing the functionality and wants the Red-Green-Refactor process to be visible in your commit history. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+Understand the three stages:
+
+RED
+Write a failing test
+
+Example: A user cannot book more tickets than the available seats.
+
+Write the test first and run it. It should fail because the functionality does not yet exist.
+
+GREEN
+Write the minimum implementation
+
+Implement the booking validation and seat availability check until the test passes.
+
+REFACTOR
+Improve the code
+
+Remove duplication, improve naming, separate responsibilities and ensure the tests still pass.
+
+Example: booking tests
+Before creating the booking service, write tests for these scenarios:
+
+Test case
+
+Expected result
+
+Book one available ticket
+
+Success
+
+Book multiple available tickets
+
+Success
+
+Book zero tickets
+
+Rejected
+
+Book negative tickets
+
+Rejected
+
+Book decimal ticket count
+
+Rejected
+
+Book more tickets than available
+
+Rejected
+
+Book a past event
+
+Rejected
+
+Book a nonexistent event
+
+Not found
+
+Two users compete for the final seats
+
+No overselling
+
+Successful booking
+
+Seats decrease
+
+Failed booking
+
+Seats unchanged
+
+Then write the implementation.
+
+Do the same for registration, login, event creation, event updates, event searching, adding seats and cancellations.
+
+Suggested testing tools
+Testing area
+
+Suggested tool
+
+Backend unit tests
+
+Jest
+
+Backend API integration tests
+
+Supertest
+
+Database integration tests
+
+Jest + separate PostgreSQL test database
+
+React component tests
+
+Vitest + React Testing Library
+
+Do not simply write 100 tests that check trivial things. Focus on meaningful business rules, edge cases, authorization and database consistency.
+
+Git history must demonstrate TDD
+Here is the style of commit history I would aim for:
+
+test: add registration validation tests
+feat: implement user registration
+refactor: improve registration service
+
+test: add event creation tests
+feat: implement event creation
+refactor: extract event validation
+
+test: add booking availability tests
+feat: implement transactional booking
+refactor: improve booking service
+
+test: add cancellation ownership tests
+feat: implement booking cancellation
+refactor: improve cancellation handling
+The important thing is that the tests genuinely come first. Do not write the whole application and then create tests to make the history look like TDD.
+
+8. Project folder structure
+I recommend a single GitHub repository containing both the backend and frontend.
+
+event-ticket-booking-system/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   ├── repositories/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   ├── validators/
+│   │   └── app.js
+│   │
+│   └── tests/
+│       ├── auth/
+│       ├── events/
+│       └── bookings/
+│
+├── frontend/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       ├── context/
+│       └── App.jsx
+│
+├── database/
+│   ├── migrations/
+│   └── seed/
+│
+├── prompts/
+├── screenshots/
+├── README.md
+└── .gitignore
+This is a suggested structure, not a mandatory assessment structure.
+
+Backend responsibility separation
+Since you are learning Java, I want you to understand this mapping:
+
+Java/Spring Boot concept
+
+Node.js/Express equivalent
+
+Controller
+
+Controller
+
+Service
+
+Service
+
+Repository / DAO
+
+Repository
+
+Entity
+
+Database model / data mapping
+
+Filter / Interceptor
+
+Middleware
+
+Spring Security
+
+Authentication and authorization middleware
+
+application.properties
+
+.env and configuration files
+
+Keep the same separation of responsibilities that you would expect in a well-organized Spring Boot project.
+
+For example:
+
+Request
+   ↓
+Route
+   ↓
+Authentication Middleware
+   ↓
+Authorization Middleware
+   ↓
+Controller
+   ↓
+Service
+   ↓
+Repository
+   ↓
+PostgreSQL
+Controllers should handle HTTP requests and responses. Services should enforce business rules. Repositories should handle database queries.
+
+This will make your project easier to test and explain during the interview.
+
+9. Frontend — what exactly should you build?
+The assessment requires a modern responsive React single-page application, not just static HTML pages. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+I would build these screens:
+
+Event Dashboard designs, themes, templates and downloadable graphic elements on Dribbble
+1. Events Dashboard
+
+Upcoming events, search, category filters, venue filters, prices and event cards with availability.
+
+Login & Sign up page by AR Abdur Rouf ✪ on Dribbble
+2. Login and Registration
+
+Form validation, authentication feedback and role-aware navigation.
+
+¿Quieres vender más entradas en línea para tu evento empresarial?
+3. Ticket Booking
+
+Ticket quantity selection, total amount calculation and booking confirmation.
+
+Myday | Devpost
+4. My Bookings
+
+Booking history, ticket quantity, booking status and cancellation.
+
+Event management dashboard by UIUXFox  on Dribbble
+5. Admin Dashboard
+
+Create, edit and delete events, plus add seats.
+
+One important rule: disable the booking button when the event is sold out or has started, as the assessment demands. But remember, disabling the button is only a user-interface safeguard. The backend must reject the same invalid booking too.
+
+You do not need an elaborate frontend before the backend works. Build a functional frontend that demonstrates all the required workflows.
+
+10. AI usage and GitHub submission — do not overlook this
+This assessment has unusually strict AI documentation requirements.
+
+There are three separate responsibilities.
+
+A. AI co-authorship
+
+Every commit where you used AI for code generation, testing, debugging or similar assistance must include an AI co-author trailer. The assessment gives an example of the format:
+
+feat: Implement user registration endpoint
+
+Used an AI assistant to help generate the initial
+controller and service boilerplate.
+
+Co-authored-by: AI Tool Name <AI@users.noreply.github.com>
+Follow the actual format and tool identity you use; the address in the assessment is an example. Keep a record of which commits received AI assistance. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+B. README — My AI Usage
+
+Your README must have a section with the exact heading:
+
+My AI Usage
+
+It must explain which AI tools you used, what you used them for and how AI affected your workflow. Be honest about what AI generated and what you personally reviewed, modified and tested. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+C. Complete AI conversation history
+
+This is particularly important:
+
+Create a prompts/ directory.
+
+Include every AI conversation session used for the assessment.
+
+Preserve each conversation in its original exported format.
+
+Do not summarize, edit or convert the conversation history.
+
+Redact credentials, personal information and local file paths where necessary.
+
+When a tool cannot export its history, save the complete conversation in a file and identify the tool.
+
+Missing or edited AI history may lead to rejection. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+My recommendation: Maintain the prompts folder from your very first AI-assisted development session. Do not leave it until submission day.
+
+Submission checklist
+Deliverable
+
+Requirement
+
+Git repository
+
+Public GitHub URL or Git bundle
+
+README
+
+Setup instructions for backend and frontend
+
+Screenshots
+
+Final application in action
+
+AI usage
+
+Mandatory README section
+
+Test report
+
+Results of the test suite
+
+AI history
+
+Original sessions in prompts/
+
+Deployment
+
+Optional
+
+There is also a strict fresh-repository condition: create a new repository for this assessment. Its first commit must be dated after you received the assessment. Do not reuse or adapt an earlier Incubyte assessment repository. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+11. How I would execute this assessment, step by step
+Follow this order rather than trying to build the entire application at once.
+
+Confirm the permitted backend language
+
+Ask Incubyte whether Java Spring Boot is acceptable. If it isn't, proceed with Node.js and Express.
+
+Understand the requirements and design the database
+
+Prepare the three tables, relationships, constraints and booking transaction flow before coding.
+
+Create a fresh GitHub repository
+
+Set up the backend, frontend, database migrations, environment configuration and prompts/ directory.
+
+Complete backend authentication using TDD
+
+Write tests first, then implement registration, login, JWT verification and role-based authorization.
+
+Complete event management using TDD
+
+Implement event creation, listing, updating, deletion, uniqueness validation and search.
+
+Complete booking and cancellation using TDD
+
+Focus particularly on transactions, seat availability, concurrent booking requests, ownership and cancellation.
+
+Build the React frontend
+
+Connect the API and implement the five screens described earlier.
+
+Perform end-to-end verification
+
+Test normal-user and admin workflows, invalid requests, security restrictions and database consistency.
+
+Prepare submission documentation
+
+Finish the README, AI usage section, original prompt history, screenshots and test report.
+
+12. What if Incubyte allows Java?
+Then I would actually prefer you to use your existing primary stack.
+
+Best match for your Java profile
+Java backend alternative — only with permission
+
+Layer
+
+Technology
+
+Backend
+
+Java + Spring Boot
+
+REST API
+
+Spring Web
+
+Authentication
+
+Spring Security + JWT
+
+Persistence
+
+Spring Data JPA / Hibernate
+
+Database
+
+PostgreSQL
+
+Backend testing
+
+JUnit 5 + Mockito + MockMvc
+
+Frontend
+
+React + Tailwind CSS
+
+You would still follow the same APIs, database design, business rules, TDD process and deliverables.
+
+This would give you a project that directly reinforces your Java Full Stack Developer profile. But remember, the assessment's current list does not authorize this stack.
+
+13. My observations about your resume
+There is one more improvement I would recommend.
+
+Your resume currently describes your Agriculture Management project using phrases such as:
+
+"Website concept"
+
+"Planned backend integration"
+
+"Planned role-based access"
+
+Your Smart Hostel project also uses wording such as "concept" and "designed". 
+AdityaNSatapathy - Latest Resume(2).pdf
+
+That wording can make your projects appear less complete than they actually are.
+
+After finishing this assessment, you can add the Event Ticket Booking System as a separate project, describing only the features you have genuinely implemented and tested.
+
+For example, a completed version could demonstrate:
+
+REST API development and JWT authentication.
+
+Role-based authorization for admin operations.
+
+PostgreSQL schema design and transactional ticket booking.
+
+Automated unit and integration testing using TDD.
+
+React frontend integration.
+
+Don't put these claims on your resume until they are actually implemented.
+
+14. My final recommendation
+Your immediate next move
+First, ask Incubyte one question:
+
+"My primary backend technology is Java Spring Boot. The assessment mentions Node.js/TypeScript, Python and Ruby, but does not list Java. Would you permit Java Spring Boot with PostgreSQL while I follow all the other assessment requirements, including React, Tailwind CSS and TDD?"
+
+Then follow this decision:
+
+They approve Java
+
+Use Spring Boot
+They don't approve Java
+
+Use Node.js + Express
+No clarification available
+
+Follow listed technologies
+One thing I want you to remember: Your goal is not to prove that you can generate code with AI. Your goal is to prove that you can understand a requirement, design a solution, write tests, implement the logic, identify failures and explain your engineering decisions.
+
+That is exactly the kind of experience that can strengthen your Java developer career, even if this particular assessment requires you to use another backend language.
+
+I recommend we start with the database design and backend architecture, and then develop each module through TDD rather than generating the entire application in one go.
+
+Tell me from these backend technologies which one will be easy as i am a java spring boot full stack developer
+For you, Node.js with Express will be the easiest choice among the three backend options if Incubyte does not permit Java Spring Boot.
+
+Since you already know Java, Spring Boot basics, JavaScript, SQL and PostgreSQL, here's my comparison.
+
+1. Backend technology comparison
+Factor
+
+Node.js + Express
+
+Python + FastAPI
+
+Ruby on Rails
+
+Learning difficulty
+
+Easy
+
+Very easy
+
+Moderate
+
+Language learning
+
+JavaScript
+
+Python
+
+Ruby
+
+REST API development
+
+Easy
+
+Very easy
+
+Easy
+
+PostgreSQL integration
+
+Easy
+
+Easy
+
+Easy
+
+JWT authentication
+
+Easy
+
+Easy
+
+Easy
+
+Testing
+
+Jest + Supertest
+
+Pytest
+
+RSpec
+
+Similarity to your existing skills
+
+High
+
+Moderate
+
+Low
+
+My ranking
+
+1st
+
+2nd
+
+3rd
+
+2. Why I recommend Node.js + Express
+My recommendation
+You already have JavaScript in your resume.
+
+Consider the similarities:
+
+Spring Boot
+
+Node.js + Express
+
+Java
+
+JavaScript
+
+@RestController
+
+Express Router + Controller
+
+@Service
+
+Service functions
+
+Repository / DAO
+
+Repository functions
+
+Spring Security
+
+Authentication middleware
+
+JPA / Hibernate
+
+SQL queries / ORM
+
+JUnit
+
+Jest
+
+PostgreSQL
+
+PostgreSQL
+
+You already understand the architecture behind these concepts.
+
+You mainly need to learn how to implement them in JavaScript.
+
+3. What you need to learn
+I would focus on these topics, in this order:
+
+Node.js + Express learning roadmap
+Node.js fundamentals
+
+Modules, npm, package.json, asynchronous JavaScript, promises and async/await.
+
+Express.js
+
+Server creation, routes, controllers, middleware and REST APIs.
+
+PostgreSQL integration
+
+Database connection, CRUD queries, parameterized queries and transactions.
+
+Authentication
+
+Registration, password hashing, login, JWT and role-based authorization.
+
+Testing
+
+Jest, Supertest, unit testing and integration testing.
+
+React + Tailwind
+
+Components, hooks, API integration and responsive UI.
+
+4. My suggested technology stack
+Incubyte Event Booking System
+Frontend
+
+React + Tailwind CSS
+
+Backend
+
+Node.js + Express
+
+Database
+
+PostgreSQL
+
+Authentication
+
+JWT + bcrypt
+
+Testing
+
+Jest + Supertest
+
+Version control
+
+Git + GitHub
+
+5. One important suggestion
+Don't try to learn the entire Node.js ecosystem before starting the assessment.
+
+Learn each concept when you need it:
+
+Need to create an API? Learn Express routes.
+
+Need to save users? Learn PostgreSQL integration.
+
+Need to secure APIs? Learn JWT middleware.
+
+Need to prevent overselling? Learn database transactions.
+
+Need to demonstrate TDD? Learn Jest and Supertest.
+
+This is a much more practical approach.
+
+My final verdict: Choose Node.js + Express + PostgreSQL. It is the most natural transition from your existing JavaScript and Spring Boot knowledge.
+
+And remember: if Incubyte confirms that Java Spring Boot is permitted, use Java instead. No need to change your primary stack unnecessarily.
+
+Why not python
+Actually, Python + FastAPI is also an excellent choice for you. I didn't reject Python because it is difficult. I ranked Node.js first because your resume already lists JavaScript ES6+, whereas Python is listed as basic knowledge.
+
+Let's compare them specifically for your Incubyte assessment.
+
+1. Python FastAPI vs Node.js Express
+GitHub - thevkrant/Login-form-using-python-tkinter
+Python + FastAPI
+
+Very beginner-friendly
+Clean and readable syntax.
+
+Automatic API documentation through Swagger UI.
+
+Pydantic makes request validation convenient.
+
+Excellent PostgreSQL integration.
+
+Pytest provides a good testing ecosystem.
+
+Dasturlash Node.js kursi «Najot Ta'lim»
+Node.js + Express
+
+Natural JavaScript transition
+JavaScript on both frontend and backend.
+
+Flexible REST API development.
+
+Middleware-based architecture.
+
+Good PostgreSQL integration.
+
+Jest and Supertest for testing.
+
+2. Compare their architecture with Spring Boot
+This is important because you already understand Spring Boot.
+
+Spring Boot
+
+Python FastAPI
+
+Node.js Express
+
+Controller
+
+Router
+
+Router
+
+Service
+
+Service module
+
+Service module
+
+Repository
+
+Repository / CRUD
+
+Repository / DAO
+
+Entity
+
+SQLAlchemy Model
+
+ORM Model
+
+DTO
+
+Pydantic Schema
+
+Validation Schema
+
+Spring Security
+
+JWT dependencies
+
+JWT Middleware
+
+JUnit
+
+Pytest
+
+Jest
+
+Both can implement the architecture you already know.
+
+3. Which is easier for this particular assessment?
+Assessment requirement
+
+FastAPI
+
+Express
+
+Registration/Login
+
+Easy
+
+Easy
+
+JWT authentication
+
+Easy
+
+Easy
+
+Event CRUD
+
+Very easy
+
+Easy
+
+Search and filtering
+
+Very easy
+
+Easy
+
+PostgreSQL
+
+Easy
+
+Easy
+
+Transactional booking
+
+Easy
+
+Easy
+
+Automated testing
+
+Excellent
+
+Excellent
+
+Automatic API documentation
+
+Built-in
+
+Additional setup
+
+FastAPI has a particularly nice advantage: it automatically generates interactive API documentation.
+
+For your booking system, that will make testing endpoints during development convenient.
+
+4. My revised recommendation
+Python + FastAPI + PostgreSQL
+Strong alternative — possibly easiest overall
+My recommended stack if you choose Python:
+
+Backend: Python 3 + FastAPI
+
+ORM: SQLAlchemy
+
+Database: PostgreSQL
+
+Authentication: JWT + password hashing
+
+Validation: Pydantic
+
+Testing: Pytest + HTTPX
+
+Frontend: React + Tailwind CSS
+
+Version control: Git + GitHub
+
+5. One thing I want to ask you
+I want to make the right decision rather than simply choosing a language for you.
+
+1. What is your main priority for this assessment?
+
+
+Choose whichever backend is easiest to learn and implement.
+
+Choose something that helps my Java Full Stack career.
+
+Choose whichever gives the best engineering implementation.
+2. How comfortable are you with Python?
+
+
+Basic Python — variables, loops, functions.
+
+Moderate — OOP, lists, dictionaries, modules.
+
+Almost beginner — I need to start from scratch.
+My honest opinion: Don't eliminate Python. FastAPI could actually be the smoother backend learning experience for this assessment. The final choice should depend on your learning comfort and how much time you have.
+
+No no go with previous
+Done. We'll stick with our previous decision:
+
+Selected backend
+Node.js + Express
+Layer
+
+Technology
+
+Backend
+
+Node.js + Express
+
+Language
+
+JavaScript
+
+Database
+
+PostgreSQL
+
+Authentication
+
+JWT + bcrypt
+
+Frontend
+
+React + Tailwind CSS
+
+Testing
+
+Jest + Supertest
+
+Version control
+
+Git + GitHub
+
+We'll use a Spring Boot-style layered architecture: Controller → Service → Repository → Database.
+
+Our approach: Learn concepts as we implement them, follow genuine Red-Green-Refactor TDD, and document all AI assistance as Incubyte requires.
+
+One condition remains: if Incubyte explicitly approves Java Spring Boot, we can reconsider. Otherwise, we'll follow the listed backend technologies.
+
+Can u give me project structure and one thing we have to complete and submit it by Dec 12th 12PM 
+Thinking
+Incubyte Event Ticket Booking System — Project Structure & Execution Plan
+Submission deadline
+
+Hard deadline
+12 December 2026
+12:00 PM IST
+
+Our internal target: finish by 11:00 AM, verify everything and submit before 11:30 AM.
+
+We have a tight deadline, so we should build a complete, working assessment rather than an over-engineered application.
+
+My priorities for this project are:
+
+Correct backend functionality and business rules.
+
+Genuine Test-Driven Development.
+
+PostgreSQL transactions and data consistency.
+
+Working React frontend.
+
+Complete documentation and submission requirements.
+
+One small refinement to our selected stack: We will keep Node.js + Express, but I recommend TypeScript for the backend to align closely with the assessment's listed Node.js/TypeScript option. It is also a natural transition from Java's typed programming style.
+
+1. Final technology stack
+Event Ticket Booking System
+BACKEND
+
+Node.js + Express + TypeScript
+
+Express
+TypeScript
+REST API
+DATABASE
+
+PostgreSQL
+
+node-postgres (pg)
+SQL migrations
+Transactions
+SECURITY
+
+JWT + bcrypt
+
+Authentication
+Role authorization
+Input validation
+FRONTEND
+
+React + Vite + Tailwind CSS
+
+React
+JavaScript
+Tailwind
+TESTING
+
+Jest + Supertest
+
+Unit testing
+API integration tests
+PostgreSQL test DB
+Tools: IntelliJ IDEA / VS Code · Git · GitHub · Postman
+
+Why pg instead of introducing an ORM? You already know PostgreSQL and SQL. We can write clear SQL queries, understand exactly how transactions work and reduce the number of new technologies you need to learn.
+
+2. Complete project folder structure
+I recommend a single repository with separate backend and frontend applications.
+
+event-ticket-booking-system/
+│
+├── backend/
+│   │
+│   ├── src/
+│   │   │
+│   │   ├── config/
+│   │   │   ├── database.ts
+│   │   │   ├── environment.ts
+│   │   │   └── cors.ts
+│   │   │
+│   │   ├── middleware/
+│   │   │   ├── auth.middleware.ts
+│   │   │   ├── role.middleware.ts
+│   │   │   ├── error.middleware.ts
+│   │   │   └── validation.middleware.ts
+│   │   │
+│   │   ├── modules/
+│   │   │   │
+│   │   │   ├── auth/
+│   │   │   │   ├── auth.routes.ts
+│   │   │   │   ├── auth.controller.ts
+│   │   │   │   ├── auth.service.ts
+│   │   │   │   ├── auth.repository.ts
+│   │   │   │   └── auth.validation.ts
+│   │   │   │
+│   │   │   ├── events/
+│   │   │   │   ├── event.routes.ts
+│   │   │   │   ├── event.controller.ts
+│   │   │   │   ├── event.service.ts
+│   │   │   │   ├── event.repository.ts
+│   │   │   │   └── event.validation.ts
+│   │   │   │
+│   │   │   └── bookings/
+│   │   │       ├── booking.routes.ts
+│   │   │       ├── booking.controller.ts
+│   │   │       ├── booking.service.ts
+│   │   │       ├── booking.repository.ts
+│   │   │       └── booking.validation.ts
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── jwt.ts
+│   │   │   ├── password.ts
+│   │   │   └── ApiError.ts
+│   │   │
+│   │   ├── app.ts
+│   │   └── server.ts
+│   │
+│   ├── tests/
+│   │   ├── unit/
+│   │   │   ├── auth/
+│   │   │   ├── events/
+│   │   │   └── bookings/
+│   │   │
+│   │   ├── integration/
+│   │   │   ├── auth.test.ts
+│   │   │   ├── events.test.ts
+│   │   │   └── bookings.test.ts
+│   │   │
+│   │   └── setup.ts
+│   │
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── jest.config.js
+│   └── .env.example
+│
+├── frontend/
+│   │
+│   ├── src/
+│   │   ├── api/
+│   │   │   ├── apiClient.js
+│   │   │   ├── authApi.js
+│   │   │   ├── eventApi.js
+│   │   │   └── bookingApi.js
+│   │   │
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── EventCard.jsx
+│   │   │   ├── SearchBar.jsx
+│   │   │   └── ProtectedRoute.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── Events.jsx
+│   │   │   ├── MyBookings.jsx
+│   │   │   ├── BookingDetails.jsx
+│   │   │   └── admin/
+│   │   │       ├── AdminDashboard.jsx
+│   │   │       ├── ManageEvents.jsx
+│   │   │       └── EventForm.jsx
+│   │   │
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   │
+│   │   ├── hooks/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   │
+│   ├── package.json
+│   ├── vite.config.js
+│   └── .env.example
+│
+├── database/
+│   ├── migrations/
+│   │   ├── 001_create_users.sql
+│   │   ├── 002_create_events.sql
+│   │   └── 003_create_bookings.sql
+│   │
+│   └── seed/
+│       └── seed.sql
+│
+├── screenshots/
+│
+├── prompts/
+│   └── [original AI conversation exports]
+│
+├── docs/
+│   └── test-report.md
+│
+├── README.md
+└── .gitignore
+This gives us a clean separation between backend, frontend, database, tests and submission documents.
+
+3. How the backend will work
+We will follow the same layered architecture you have been learning in Spring Boot.
+
+Backend architecture
+Client Request
+
+React / Postman
+
+Routes
+
+Which endpoint is requested?
+
+Middleware
+
+JWT verification · Role checking · Validation
+
+Controller
+
+Handle request and response
+
+Service
+
+Business logic and rules
+
+Repository
+
+SQL queries and transactions
+
+PostgreSQL
+
+Persistent data storage
+
+Spring Boot
+
+Our project
+
+@RestController
+
+Controller
+
+@Service
+
+Service
+
+@Repository
+
+Repository
+
+Entity
+
+Database records / TypeScript types
+
+Spring Security
+
+Express middleware
+
+JUnit
+
+Jest
+
+JDBC / Hibernate
+
+pg
+
+One important rule: we will not put business logic directly inside controllers. Booking calculations, seat availability and cancellation rules belong in the service layer.
+
+4. Database structure
+We only need three primary tables for the required application.
+
+USERS
+Column
+
+Type
+
+id
+
+SERIAL PRIMARY KEY
+
+name
+
+VARCHAR
+
+email
+
+VARCHAR UNIQUE
+
+password_hash
+
+TEXT
+
+role
+
+user / admin
+
+created_at
+
+TIMESTAMPTZ
+
+EVENTS
+Column
+
+Type
+
+id
+
+SERIAL PRIMARY KEY
+
+event_code
+
+VARCHAR UNIQUE
+
+name
+
+VARCHAR
+
+venue
+
+VARCHAR
+
+category
+
+VARCHAR
+
+starts_at
+
+TIMESTAMPTZ
+
+ticket_price
+
+NUMERIC(10,2)
+
+seats_available
+
+INTEGER
+
+created_at
+
+TIMESTAMPTZ
+
+BOOKINGS
+Column
+
+Type
+
+id
+
+SERIAL PRIMARY KEY
+
+user_id
+
+FOREIGN KEY
+
+event_id
+
+FOREIGN KEY
+
+tickets
+
+INTEGER
+
+ticket_price_at_booking
+
+NUMERIC(10,2)
+
+total_price
+
+NUMERIC(10,2)
+
+booked_at
+
+TIMESTAMPTZ
+
+status
+
+confirmed / cancelled
+
+Relationships:
+
+One User → Many Bookings.
+
+One Event → Many Bookings.
+
+One Booking → One User and One Event.
+
+We will use database constraints for unique event codes, valid ticket counts, nonnegative seat availability and valid booking status.
+
+Very important: Do not store only the current event ticket price in the booking. Keep the price at the time of booking so that historical booking amounts remain accurate when an admin changes an event's price.
+
+5. Features we must complete
+Let's divide the application into three modules.
+
+Module 1 — Authentication
+
+Mandatory
+User registration.
+
+User login.
+
+Password hashing.
+
+JWT generation and verification.
+
+Role-based authorization.
+
+Admin account seeded securely.
+
+Module 2 — Event Management
+
+Mandatory
+List upcoming events.
+
+Search events.
+
+Filter by category, venue, date and price.
+
+Admin creates events.
+
+Admin updates events.
+
+Admin deletes events.
+
+Admin adds seats.
+
+Module 3 — Ticket Booking
+
+Critical
+Book one or multiple tickets.
+
+Check event date/time.
+
+Check seat availability.
+
+Calculate total price.
+
+Decrease available seats.
+
+View personal booking history.
+
+Cancel bookings.
+
+Restore seats after successful cancellation.
+
+Prevent duplicate cancellation and unauthorized cancellation.
+
+These features directly cover the assessment's core API and business rules. 
+Event Ticket Booking System Incubyte Assessment.pdf
+
+One feature deserves extra attention
+Concurrent ticket booking.
+
+Suppose an event has two seats remaining and two users simultaneously request two tickets each.
+
+Only one booking must succeed. We will use PostgreSQL transactions and an atomic conditional seat update so that the application cannot oversell tickets.
+
+This is one of the strongest technical parts of the assignment to demonstrate in an interview.
+
+6. Frontend screens
+We should build a clean event-booking UI. No need to spend hours making animations or complicated visual effects.
+The frontend must connect to real APIs. Do not use hardcoded event lists or fake booking confirmations as the final implementation.
+7. Our TDD strategy
+We will not write all the backend code first and tests afterwards.
+
+For every important functionality:
+RED
+
+Failing test
+
+GREEN
+
+Passing code
+
+REFACTOR
+
+Improve code
+
+
+Our minimum test coverage plan:
+Module	Important tests
+Authentication	6–8
+Event management	8–10
+Booking and cancellation	12–15
+Total target	26–33
+
+These are planning targets, not guaranteed test results.
+
+For booking, specifically test zero, negative and decimal ticket counts, insufficient seats, past events, successful bookings, unauthorized cancellations, repeated cancellations and concurrent requests.
+
+We should also run database-backed integration tests to verify that a failed booking does not accidentally change available seats.
+
+What we will NOT spend time on
+To protect the deadline, I recommend avoiding:
+- Payment gateway integration.
+- Email and SMS notifications.
+- Social login.
+- Complex animations.
+- Advanced analytics.
+- Deployment, unless everything mandatory is already working.
+Deployment is optional in the assessment, whereas the README, AI history, test report and React application are required. Event Ticket Booking System Incubyte Assessment.pdf
+
+9. Git commit strategy
+Create a completely new repository. The assessment explicitly requires a fresh repository and a first commit dated after receiving the assessment. Event Ticket Booking System Incubyte Assessment.pdf
+
+
+Example commit sequence:
+chore: initialize project structure
+
+test: add user registration tests
+feat: implement user registration
+
+test: add login authentication tests
+feat: implement JWT authentication
+
+test: add event management tests
+feat: implement event CRUD operations
+
+test: add event filtering tests
+feat: implement event search
+
+test: add ticket booking tests
+feat: implement transactional ticket booking
+
+test: add cancellation tests
+feat: implement booking cancellation
+
+feat: implement React event dashboard
+feat: integrate frontend with backend
+
+docs: complete README and AI usage documentation
+
+
+Because AI use is mandatory to disclose in this assessment, every AI-assisted commit must include the appropriate Co-authored-by trailer. Keep the original AI conversation exports in prompts/ without editing or summarizing them. Event Ticket Booking System Incubyte Assessment.pdf
+ Event Ticket Booking System Incubyte Assessment.pdf
+
+10. Final submission checklist
+Submission readiness
+0/21
+
+
+
+[ ] Fresh GitHub repository created
+[ ] Backend runs successfully
+[ ] PostgreSQL connection works
+[ ] Registration and login work
+[ ] JWT authentication works
+[ ] Admin authorization works
+[ ] Event CRUD works
+[ ] Event search and filtering work
+[ ] Add seats works
+[ ] Ticket booking works correctly
+[ ] Concurrent bookings cannot oversell
+[ ] My Bookings works
+[ ] Cancellation restores seats
+[ ] Backend tests pass
+[ ] React frontend connected to APIs
+[ ] README setup instructions completed
+[ ] My AI Usage section completed
+[ ] Original AI conversation history in prompts/
+[ ] Screenshots added
+[ ] Test report generated
+[ ] Public GitHub link or verified Git bundle ready
+ Copy checklist
+
+11. Let's start our actual development
+I suggest we work in a classroom-style approach for the new technologies, but without wasting time on concepts unrelated to the assessment.
+
+Our first development milestone should be:
+Milestone 1
+Project Initialization
+1. Create the fresh GitHub repository.
+2. Create the root folder structure.
+3. Initialize Node.js + Express + TypeScript.
+4. Configure PostgreSQL.
+5. Create the database schema.
+6. Configure Jest and Supertest.
+7. Write the first failing authentication test.
+
+One important instruction: We should build this application together feature by feature. I will explain the new Node.js/Express concepts using comparisons with Java Spring Boot, and we will understand the code rather than blindly copying generated files.
