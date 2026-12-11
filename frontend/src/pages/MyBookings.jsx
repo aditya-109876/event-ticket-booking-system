@@ -1,5 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Calendar, MapPin, Clock, AlertCircle, CheckCircle2, Download, Ticket, IndianRupee, Receipt } from 'lucide-react';
+import {
+  Calendar,
+  MapPin,
+  Clock,
+  AlertCircle,
+  CheckCircle2,
+  Download,
+  Ticket,
+  IndianRupee,
+  Receipt,
+  AlertTriangle,
+  X,
+} from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
@@ -9,6 +21,8 @@ export default function MyBookings() {
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
+  const [cancelTarget, setCancelTarget] = useState(null);
+  const [cancelling, setCancelling] = useState(false);
 
   async function loadBookings() {
     setLoading(true);
@@ -27,15 +41,22 @@ export default function MyBookings() {
     loadBookings();
   }, []);
 
-  async function handleCancel(booking) {
-    if (!window.confirm(`Cancel ${booking.tickets} ticket(s) for "${booking.event_name}"?`)) return;
+  async function confirmCancelBooking() {
+    if (!cancelTarget) return;
     setError('');
+    setCancelling(true);
     try {
-      await apiRequest(`/bookings/${booking.id}/cancel`, { method: 'POST' });
-      setNotice(`Cancelled booking #${booking.id} and returned ${booking.tickets} seat(s).`);
+      await apiRequest(`/bookings/${cancelTarget.id}/cancel`, { method: 'POST' });
+      setNotice(
+        `Cancelled booking #${cancelTarget.id} for "${cancelTarget.event_name}" and returned ${cancelTarget.tickets} seat(s).`
+      );
+      setCancelTarget(null);
       loadBookings();
     } catch (err) {
       setError(err.message);
+      setCancelTarget(null);
+    } finally {
+      setCancelling(false);
     }
   }
 
@@ -224,8 +245,8 @@ export default function MyBookings() {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
-                  <div className="text-left sm:text-right">
+                <div className="flex flex-col gap-3 border-t border-slate-100 pt-3 sm:items-end sm:border-0 sm:pt-0">
+                  <div className="flex items-center justify-between sm:block sm:text-right">
                     <p className="text-xs text-slate-500">{b.tickets} ticket(s)</p>
                     <p className="text-xl font-bold text-slate-900">
                       ₹{Number(b.total_price).toLocaleString('en-IN')}
@@ -236,7 +257,7 @@ export default function MyBookings() {
                     {b.status === 'confirmed' && (
                       <button
                         onClick={() => handleDownloadReceipt(b)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 cursor-pointer"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 sm:flex-none cursor-pointer"
                       >
                         <Download className="h-3.5 w-3.5" />
                         Download Ticket
@@ -245,8 +266,8 @@ export default function MyBookings() {
 
                     {canCancel && (
                       <button
-                        onClick={() => handleCancel(b)}
-                        className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer"
+                        onClick={() => setCancelTarget(b)}
+                        className="flex-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 sm:flex-none cursor-pointer"
                       >
                         Cancel Booking
                       </button>
@@ -256,6 +277,67 @@ export default function MyBookings() {
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* Cancel Confirmation Modal */}
+      {cancelTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl bg-white p-5 sm:p-6 shadow-2xl">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
+                <AlertTriangle className="h-5 w-5 text-rose-600" />
+                Cancel Booking?
+              </h2>
+              <button
+                onClick={() => setCancelTarget(null)}
+                disabled={cancelling}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <p className="mb-4 text-sm text-slate-600">
+              Are you sure you want to cancel this booking? This action cannot be undone, and your seats will be returned to the event pool.
+            </p>
+
+            <div className="mb-5 space-y-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm">
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-600">Event</span>
+                <span className="font-semibold text-slate-900 text-right">{cancelTarget.event_name}</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-600">Seats to Return</span>
+                <span className="font-semibold text-slate-900">{cancelTarget.tickets} Seat(s)</span>
+              </div>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-600">Booking Amount</span>
+                <span className="font-bold text-rose-700">
+                  ₹{Number(cancelTarget.total_price).toLocaleString('en-IN')}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                disabled={cancelling}
+                onClick={() => setCancelTarget(null)}
+                className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 sm:w-auto cursor-pointer"
+              >
+                Keep Booking
+              </button>
+              <button
+                type="button"
+                disabled={cancelling}
+                onClick={confirmCancelBooking}
+                className="w-full rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-rose-700 disabled:opacity-60 sm:w-auto cursor-pointer"
+              >
+                {cancelling ? 'Cancelling...' : 'Yes, Cancel Booking'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
