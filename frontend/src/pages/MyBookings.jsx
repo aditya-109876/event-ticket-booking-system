@@ -145,7 +145,7 @@ export default function MyBookings() {
       {/* Summary Stats Row */}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
             <Receipt className="h-5 w-5" />
           </div>
           <div>
@@ -257,7 +257,7 @@ export default function MyBookings() {
                     {b.status === 'confirmed' && (
                       <button
                         onClick={() => handleDownloadReceipt(b)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 sm:flex-none cursor-pointer"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-700 hover:bg-teal-100 sm:flex-none cursor-pointer"
                       >
                         <Download className="h-3.5 w-3.5" />
                         Download Ticket

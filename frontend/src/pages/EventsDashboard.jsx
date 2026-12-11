@@ -104,14 +104,14 @@ export default function EventsDashboard() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       {/* Hero Banner */}
-      <div className="mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-violet-600 p-6 text-white shadow-lg sm:p-8">
+      <div className="mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-slate-800/90 via-teal-800/85 to-emerald-900/80 p-6 text-white shadow-lg sm:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
             <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide">
               Live Ticketing Platform
             </span>
             <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">Explore Upcoming Events</h1>
-            <p className="mt-1 max-w-xl text-sm text-indigo-100">
+            <p className="mt-1 max-w-xl text-sm text-teal-100">
               Filter by category, venue, date, or price—and lock in your seats instantly with real-time availability.
             </p>
           </div>
@@ -119,7 +119,7 @@ export default function EventsDashboard() {
           {isAdmin && (
             <button
               onClick={() => setShowCreateModal(true)}
-              className="inline-flex items-center gap-2 self-start rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow-md transition hover:bg-indigo-50 cursor-pointer"
+              className="inline-flex items-center gap-2 self-start rounded-xl bg-white px-5 py-3 text-sm font-bold text-teal-700 shadow-md transition hover:bg-teal-50 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add New Event</span>
@@ -129,19 +129,19 @@ export default function EventsDashboard() {
 
         <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/15 pt-5 sm:max-w-lg">
           <div className="rounded-xl bg-white/10 px-3 py-2.5 backdrop-blur-xs">
-            <p className="flex items-center gap-1.5 text-xs text-indigo-100">
+            <p className="flex items-center gap-1.5 text-xs text-teal-100">
               <Calendar className="h-3.5 w-3.5" /> Events
             </p>
             <p className="mt-0.5 text-xl font-bold">{events.length}</p>
           </div>
           <div className="rounded-xl bg-white/10 px-3 py-2.5 backdrop-blur-xs">
-            <p className="flex items-center gap-1.5 text-xs text-indigo-100">
+            <p className="flex items-center gap-1.5 text-xs text-teal-100">
               <Ticket className="h-3.5 w-3.5" /> Open Seats
             </p>
             <p className="mt-0.5 text-xl font-bold">{totalSeats}</p>
           </div>
           <div className="rounded-xl bg-white/10 px-3 py-2.5 backdrop-blur-xs">
-            <p className="flex items-center gap-1.5 text-xs text-indigo-100">
+            <p className="flex items-center gap-1.5 text-xs text-teal-100">
               <Layers className="h-3.5 w-3.5" /> Categories
             </p>
             <p className="mt-0.5 text-xl font-bold">{uniqueCategories}</p>
@@ -157,7 +157,7 @@ export default function EventsDashboard() {
             onClick={() => handleQuickCategory(cat.value)}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
               filters.category === cat.value
-                ? 'bg-indigo-600 text-white shadow-xs'
+                ? 'bg-teal-600 text-white shadow-xs'
                 : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -196,19 +196,19 @@ export default function EventsDashboard() {
             placeholder="Search event name..."
             value={filters.name}
             onChange={(e) => setFilters({ ...filters, name: e.target.value })}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
           />
           <input
             type="text"
             placeholder="Venue / city..."
             value={filters.venue}
             onChange={(e) => setFilters({ ...filters, venue: e.target.value })}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
           />
           <select
             value={filters.category}
             onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
           >
             <option value="">All Categories</option>
             <option value="concert">Concert</option>
@@ -223,7 +223,7 @@ export default function EventsDashboard() {
               placeholder="Min ₹"
               value={filters.minPrice}
               onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
             />
             <input
               type="number"
@@ -231,7 +231,7 @@ export default function EventsDashboard() {
               placeholder="Max ₹"
               value={filters.maxPrice}
               onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
             />
           </div>
           <input

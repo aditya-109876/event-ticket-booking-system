@@ -2,7 +2,7 @@ import { Calendar, MapPin, Ticket, Edit2, Trash2, PlusCircle, Music, Briefcase, 
 
 const categoryStyles = {
   concert: {
-    gradient: 'from-purple-600 to-indigo-600',
+    gradient: 'from-purple-600 to-teal-600',
     badge: 'bg-purple-100 text-purple-700',
     Icon: Music,
   },
@@ -63,11 +63,11 @@ export default function EventCard({ event, isAdmin, onBook, onEdit, onDelete, on
       <div className="flex flex-1 flex-col justify-between p-5">
         <div className="space-y-2 text-sm text-slate-600">
           <p className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-indigo-500" />
+            <MapPin className="h-4 w-4 shrink-0 text-teal-500" />
             <span className="truncate">{event.venue}</span>
           </p>
           <p className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 shrink-0 text-indigo-500" />
+            <Calendar className="h-4 w-4 shrink-0 text-teal-500" />
             <span>{eventDate.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
           </p>
         </div>
@@ -103,7 +103,7 @@ export default function EventCard({ event, isAdmin, onBook, onEdit, onDelete, on
           <button
             onClick={() => onBook(event)}
             disabled={bookDisabled}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 cursor-pointer"
           >
             <Ticket className="h-4 w-4" />
             <span>{isPast ? 'Event Started' : isSoldOut ? 'Sold Out' : 'Book Tickets'}</span>

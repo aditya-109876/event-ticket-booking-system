@@ -178,7 +178,7 @@ export default function AdminEventModal({ event, onClose, onSuccess }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 sm:w-auto cursor-pointer"
+              className="w-full rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-60 sm:w-auto cursor-pointer"
             >
               {loading ? 'Saving...' : isEdit ? 'Update Event' : 'Create Event'}
             </button>

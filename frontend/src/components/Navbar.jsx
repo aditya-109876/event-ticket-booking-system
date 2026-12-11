@@ -17,7 +17,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
         <button
           onClick={() => goTo('events')}
-          className="flex shrink-0 items-center gap-2 text-lg font-bold text-indigo-600 cursor-pointer"
+          className="flex shrink-0 items-center gap-2 text-lg font-bold text-teal-600 cursor-pointer"
         >
           <Ticket className="h-6 w-6" />
           <span>EventBook</span>
@@ -29,7 +29,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
             onClick={() => goTo('events')}
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition cursor-pointer ${
               activeTab === 'events'
-                ? 'bg-indigo-50 text-indigo-700'
+                ? 'bg-teal-50 text-teal-700'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -41,7 +41,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
             onClick={() => goTo('bookings')}
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition cursor-pointer ${
               activeTab === 'bookings'
-                ? 'bg-indigo-50 text-indigo-700'
+                ? 'bg-teal-50 text-teal-700'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -103,7 +103,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
             <button
               onClick={() => goTo('events')}
               className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium cursor-pointer ${
-                activeTab === 'events' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-100'
+                activeTab === 'events' ? 'bg-teal-50 text-teal-700' : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
               <Calendar className="h-4 w-4" />
@@ -113,7 +113,7 @@ export default function Navbar({ activeTab, setActiveTab }) {
             <button
               onClick={() => goTo('bookings')}
               className={`flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium cursor-pointer ${
-                activeTab === 'bookings' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-100'
+                activeTab === 'bookings' ? 'bg-teal-50 text-teal-700' : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
               <Ticket className="h-4 w-4" />

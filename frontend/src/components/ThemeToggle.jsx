@@ -26,7 +26,7 @@ export default function ThemeToggle() {
             title={`${label} mode`}
             className={`flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold transition cursor-pointer ${
               active
-                ? 'bg-white text-indigo-600 shadow-xs'
+                ? 'bg-white text-teal-600 shadow-xs'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >

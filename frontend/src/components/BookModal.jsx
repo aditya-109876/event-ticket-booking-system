@@ -87,13 +87,13 @@ export default function BookModal({ event, onClose, onSuccess }) {
                   required
                   value={tickets}
                   onChange={(e) => setTickets(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100"
                 />
               </div>
 
-              <div className="flex items-center justify-between rounded-xl bg-indigo-50 px-4 py-3">
-                <span className="text-sm font-medium text-indigo-900">Total Price</span>
-                <span className="text-xl font-bold text-indigo-700">₹{totalPrice.toLocaleString('en-IN')}</span>
+              <div className="flex items-center justify-between rounded-xl bg-teal-50 px-4 py-3">
+                <span className="text-sm font-medium text-teal-900">Total Price</span>
+                <span className="text-xl font-bold text-teal-700">₹{totalPrice.toLocaleString('en-IN')}</span>
               </div>
 
               <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
@@ -106,7 +106,7 @@ export default function BookModal({ event, onClose, onSuccess }) {
                 </button>
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 sm:w-auto cursor-pointer"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 sm:w-auto cursor-pointer"
                 >
                   <Ticket className="h-4 w-4" />
                   <span>Review & Confirm</span>
@@ -121,7 +121,7 @@ export default function BookModal({ event, onClose, onSuccess }) {
           <>
             <div className="mb-4 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                <ShieldCheck className="h-5 w-5 text-indigo-600" />
+                <ShieldCheck className="h-5 w-5 text-teal-600" />
                 Confirm Your Booking
               </h2>
               <button onClick={onClose} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 cursor-pointer">
@@ -148,7 +148,7 @@ export default function BookModal({ event, onClose, onSuccess }) {
               </div>
               <div className="flex justify-between gap-2 border-t border-slate-200 pt-2.5">
                 <span className="font-semibold text-slate-700">Total Payable</span>
-                <span className="text-lg font-extrabold text-indigo-700">₹{totalPrice.toLocaleString('en-IN')}</span>
+                <span className="text-lg font-extrabold text-teal-700">₹{totalPrice.toLocaleString('en-IN')}</span>
               </div>
             </div>
 
@@ -205,7 +205,7 @@ export default function BookModal({ event, onClose, onSuccess }) {
             <button
               type="button"
               onClick={handleFinish}
-              className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 cursor-pointer"
+              className="w-full rounded-xl bg-teal-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 cursor-pointer"
             >
               Awesome, Done!
             </button>

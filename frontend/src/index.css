@@ -6,7 +6,7 @@ body {
   min-height: 100vh;
   background-color: #f3f6fc;
   background-image:
-    radial-gradient(at 10% 12%, rgba(129, 140, 248, 0.22) 0px, transparent 48%),
+    radial-gradient(at 10% 12%, rgba(45, 212, 191, 0.22) 0px, transparent 48%),
     radial-gradient(at 88% 15%, rgba(56, 189, 248, 0.20) 0px, transparent 46%),
     radial-gradient(at 78% 82%, rgba(244, 114, 182, 0.16) 0px, transparent 48%),
     radial-gradient(at 18% 85%, rgba(52, 211, 153, 0.15) 0px, transparent 45%);
@@ -18,7 +18,7 @@ body {
 html.dark body {
   background-color: #060b18;
   background-image:
-    radial-gradient(at 12% 14%, rgba(99, 102, 241, 0.24) 0px, transparent 48%),
+    radial-gradient(at 12% 14%, rgba(20, 184, 166, 0.24) 0px, transparent 48%),
     radial-gradient(at 86% 18%, rgba(14, 165, 233, 0.18) 0px, transparent 46%),
     radial-gradient(at 75% 84%, rgba(168, 85, 247, 0.18) 0px, transparent 50%),
     radial-gradient(at 18% 82%, rgba(16, 185, 129, 0.13) 0px, transparent 44%);
@@ -45,13 +45,13 @@ header.bg-white\/90 {
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   border-color: rgba(255, 255, 255, 0.78) !important;
-  box-shadow: 0 8px 28px -12px rgba(79, 70, 229, 0.14), 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 8px 28px -12px rgba(13, 148, 136, 0.14), 0 2px 8px -2px rgba(15, 23, 42, 0.05);
   transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .rounded-2xl.bg-white:hover {
-  border-color: rgba(99, 102, 241, 0.4) !important;
-  box-shadow: 0 14px 36px -10px rgba(99, 102, 241, 0.24), 0 0 18px -4px rgba(56, 189, 248, 0.18);
+  border-color: rgba(20, 184, 166, 0.4) !important;
+  box-shadow: 0 14px 36px -10px rgba(20, 184, 166, 0.24), 0 0 18px -4px rgba(56, 189, 248, 0.18);
 }
 
 /* ===== Frosted Glass Surfaces (Dark Mode) ===== */
@@ -69,8 +69,8 @@ html.dark .rounded-2xl.bg-white {
 }
 
 html.dark .rounded-2xl.bg-white:hover {
-  border-color: rgba(129, 140, 248, 0.45) !important;
-  box-shadow: 0 16px 40px -10px rgba(79, 70, 229, 0.35), 0 0 22px -4px rgba(56, 189, 248, 0.22);
+  border-color: rgba(45, 212, 191, 0.45) !important;
+  box-shadow: 0 16px 40px -10px rgba(13, 148, 136, 0.35), 0 0 22px -4px rgba(56, 189, 248, 0.22);
 }
 
 /* Modal Backdrop Stronger Blur */
@@ -85,12 +85,12 @@ button:not(:disabled) {
 }
 
 button:not(:disabled):hover {
-  box-shadow: 0 0 16px -3px rgba(99, 102, 241, 0.38);
+  box-shadow: 0 0 16px -3px rgba(20, 184, 166, 0.38);
 }
 
 button:not(:disabled):active {
   transform: scale(0.98);
-  box-shadow: 0 0 20px -2px rgba(99, 102, 241, 0.55);
+  box-shadow: 0 0 20px -2px rgba(20, 184, 166, 0.55);
 }
 
 input,
@@ -100,8 +100,8 @@ select {
 
 input:focus,
 select:focus {
-  border-color: #6366f1 !important;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22), 0 0 14px -2px rgba(99, 102, 241, 0.3) !important;
+  border-color: #14b8a6 !important;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.22), 0 0 14px -2px rgba(20, 184, 166, 0.3) !important;
   outline: none;
 }
 
@@ -117,12 +117,12 @@ html.dark .text-slate-800 { color: #e2e8f0 !important; }
 html.dark .text-slate-700 { color: #cbd5e1 !important; }
 html.dark .text-slate-600 { color: #94a3b8 !important; }
 html.dark .text-slate-500 { color: #94a3b8 !important; }
-html.dark .bg-indigo-50,
-html.dark .bg-indigo-50\/70 { background-color: rgba(79, 70, 229, 0.22) !important; }
-html.dark .border-indigo-100,
-html.dark .border-indigo-200 { border-color: rgba(99, 102, 241, 0.38) !important; }
-html.dark .text-indigo-900,
-html.dark .text-indigo-700 { color: #a5b4fc !important; }
+html.dark .bg-teal-50,
+html.dark .bg-teal-50\/70 { background-color: rgba(13, 148, 136, 0.22) !important; }
+html.dark .border-teal-100,
+html.dark .border-teal-200 { border-color: rgba(20, 184, 166, 0.38) !important; }
+html.dark .text-teal-900,
+html.dark .text-teal-700 { color: #5eead4 !important; }
 html.dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.16) !important; }
 html.dark .text-emerald-800,
 html.dark .text-emerald-700 { color: #6ee7b7 !important; }
