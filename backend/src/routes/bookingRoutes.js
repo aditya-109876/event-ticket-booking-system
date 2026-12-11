@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const bookingController = require('../controllers/bookingController');
 const { authenticate } = require('../middleware/authMiddleware');
 

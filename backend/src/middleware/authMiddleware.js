@@ -1,4 +1,4 @@
-﻿const jwt = require('jsonwebtoken');
+const jwt = require('jsonwebtoken');
 const AppError = require('../utils/AppError');
 
 function authenticate(req, res, next) {

@@ -1,4 +1,4 @@
-﻿import { Calendar, MapPin, Ticket, Edit2, Trash2, PlusCircle } from 'lucide-react';
+import { Calendar, MapPin, Ticket, Edit2, Trash2, PlusCircle } from 'lucide-react';
 
 const categoryColors = {
   concert: 'bg-purple-100 text-purple-700',

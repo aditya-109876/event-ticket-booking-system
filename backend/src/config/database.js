@@ -1,4 +1,4 @@
-﻿require('dotenv').config({ quiet: true });
+require('dotenv').config({ quiet: true });
 const { Pool } = require('pg');
 const bcrypt = require('bcryptjs');
 

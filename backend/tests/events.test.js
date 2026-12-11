@@ -1,4 +1,4 @@
-﻿const request = require('supertest');
+const request = require('supertest');
 const bcrypt = require('bcryptjs');
 const app = require('../src/app');
 const { pool, initDb } = require('../src/config/database');

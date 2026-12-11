@@ -1,4 +1,4 @@
-﻿const eventRepository = require('../repositories/eventRepository');
+const eventRepository = require('../repositories/eventRepository');
 const AppError = require('../utils/AppError');
 
 function validateEventPayload(data) {

@@ -1,4 +1,4 @@
-﻿const bookingRepository = require('../repositories/bookingRepository');
+const bookingRepository = require('../repositories/bookingRepository');
 const AppError = require('../utils/AppError');
 
 async function bookTickets(userId, eventId, { tickets }) {

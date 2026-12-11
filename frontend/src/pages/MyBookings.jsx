@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Calendar, MapPin, Clock, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { apiRequest } from '../api/client';
 

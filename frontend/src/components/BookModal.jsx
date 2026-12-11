@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { X, Ticket, AlertCircle } from 'lucide-react';
 import { apiRequest } from '../api/client';
 

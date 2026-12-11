@@ -1,4 +1,4 @@
-﻿import { Ticket, Calendar, LogOut, ShieldCheck } from 'lucide-react';
+import { Ticket, Calendar, LogOut, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar({ activeTab, setActiveTab }) {

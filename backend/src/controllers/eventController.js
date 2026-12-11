@@ -1,4 +1,4 @@
-﻿const eventService = require('../services/eventService');
+const eventService = require('../services/eventService');
 
 async function createEvent(req, res, next) {
   try {
