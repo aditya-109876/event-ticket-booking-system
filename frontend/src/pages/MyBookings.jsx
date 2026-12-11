@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Calendar, MapPin, Clock, AlertCircle, CheckCircle2, Download } from 'lucide-react';
+import { Calendar, MapPin, Clock, AlertCircle, CheckCircle2, Download, Ticket, IndianRupee, Receipt } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
@@ -110,11 +110,48 @@ export default function MyBookings() {
     receiptWindow.document.close();
   }
 
+  const confirmedBookings = bookings.filter((b) => b.status === 'confirmed');
+  const activeTickets = confirmedBookings.reduce((sum, b) => sum + Number(b.tickets || 0), 0);
+  const totalSpent = confirmedBookings.reduce((sum, b) => sum + Number(b.total_price || 0), 0);
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-slate-900">My Bookings</h1>
         <p className="text-sm text-slate-500">View your confirmed tickets, download receipts, or cancel before an event starts</p>
+      </div>
+
+      {/* Summary Stats Row */}
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+            <Receipt className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-xs text-slate-500">Total Bookings</p>
+            <p className="text-xl font-bold text-slate-900">{bookings.length}</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+            <Ticket className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-xs text-slate-500">Active Tickets</p>
+            <p className="text-xl font-bold text-slate-900">{activeTickets}</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+            <IndianRupee className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-xs text-slate-500">Total Spent (Confirmed)</p>
+            <p className="text-xl font-bold text-slate-900">₹{totalSpent.toLocaleString('en-IN')}</p>
+          </div>
+        </div>
       </div>
 
       {notice && (
