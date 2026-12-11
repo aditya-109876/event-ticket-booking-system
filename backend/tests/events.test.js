@@ -327,4 +327,91 @@ describe('Events API (/api/events)', () => {
     expect(codes).toContain('EVE-1');
     expect(codes).not.toContain('PAST-SEARCH');
   });
+
+  it('filters a single IST day accurately using exclusive next-day local start timestamp', async () => {
+    // 20 Dec 2026 11:59 PM IST -> should appear
+    await request(app)
+      .post('/api/events')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        eventCode: 'IST-DEC20-LATE',
+        name: 'Late Night Concert IST',
+        venue: 'Bengaluru Arena',
+        category: 'concert',
+        dateTime: '2026-12-20T23:59:00+05:30',
+        ticketPrice: 1200,
+        seatsAvailable: 50,
+      });
+
+    // 21 Dec 2026 12:00 AM IST (exact boundary) -> should be excluded
+    await request(app)
+      .post('/api/events')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        eventCode: 'IST-DEC21-MIDNIGHT',
+        name: 'Midnight Afterparty IST',
+        venue: 'Bengaluru Arena',
+        category: 'concert',
+        dateTime: '2026-12-21T00:00:00+05:30',
+        ticketPrice: 1200,
+        seatsAvailable: 50,
+      });
+
+    // 21 Dec 2026 2:00 AM IST -> should be excluded
+    await request(app)
+      .post('/api/events')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        eventCode: 'IST-DEC21-EARLY',
+        name: 'Early Morning Show IST',
+        venue: 'Bengaluru Arena',
+        category: 'concert',
+        dateTime: '2026-12-21T02:00:00+05:30',
+        ticketPrice: 1200,
+        seatsAvailable: 50,
+      });
+
+    const startIso = encodeURIComponent('2026-12-20T00:00:00+05:30');
+    const endIso = encodeURIComponent('2026-12-21T00:00:00+05:30');
+    const res = await request(app)
+      .get(`/api/events/search?startDate=${startIso}&endDate=${endIso}`)
+      .set('Authorization', `Bearer ${userToken}`);
+
+    expect(res.statusCode).toBe(200);
+    const codes = res.body.map((e) => e.event_code);
+    expect(codes).toContain('IST-DEC20-LATE');
+    expect(codes).not.toContain('IST-DEC21-MIDNIGHT');
+    expect(codes).not.toContain('IST-DEC21-EARLY');
+  });
+
+  it('rejects explicit seatsAvailable on PUT /api/events/:id so inventory cannot be overwritten', async () => {
+    const created = await request(app)
+      .post('/api/events')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        eventCode: 'HARDEN-1',
+        name: 'Protected Inventory Event',
+        venue: 'Hall C',
+        category: 'conference',
+        dateTime: futureDate1,
+        ticketPrice: 900,
+        seatsAvailable: 10,
+      });
+
+    const res = await request(app)
+      .put(`/api/events/${created.body.id}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        eventCode: 'HARDEN-1',
+        name: 'Protected Inventory Event',
+        venue: 'Hall C Updated',
+        category: 'conference',
+        dateTime: futureDate1,
+        ticketPrice: 900,
+        seatsAvailable: 99,
+      });
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toMatch(/add-seats/i);
+  });
 });
