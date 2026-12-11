@@ -252,4 +252,79 @@ describe('Events API (/api/events)', () => {
       .set('Authorization', `Bearer ${adminToken}`);
     expect(deleted.statusCode).toBe(200);
   });
+
+  it('preserves live seats_available when Admin edits event details after a booking', async () => {
+    const created = await request(app)
+      .post('/api/events')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        eventCode: 'SEAT-KEEP-1',
+        name: 'Jazz Night',
+        venue: 'Old Auditorium',
+        category: 'concert',
+        dateTime: futureDate1,
+        ticketPrice: 600,
+        seatsAvailable: 10,
+      });
+
+    // Customer books 2 tickets -> 8 seats remain
+    await request(app)
+      .post(`/api/events/${created.body.id}/book`)
+      .set('Authorization', `Bearer ${userToken}`)
+      .send({ tickets: 2 });
+
+    // Admin updates only venue (does not pass seatsAvailable)
+    const updated = await request(app)
+      .put(`/api/events/${created.body.id}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        eventCode: 'SEAT-KEEP-1',
+        name: 'Jazz Night',
+        venue: 'New Auditorium',
+        category: 'concert',
+        dateTime: futureDate1,
+        ticketPrice: 600,
+      });
+
+    expect(updated.statusCode).toBe(200);
+    expect(updated.body.venue).toBe('New Auditorium');
+    expect(updated.body.seats_available).toBe(8);
+  });
+
+  it('includes same-day evening events for date-only endDate and still excludes past events', async () => {
+    const targetDay = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000);
+    const yyyy = targetDay.getUTCFullYear();
+    const mm = String(targetDay.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(targetDay.getUTCDate()).padStart(2, '0');
+    const dateOnly = `${yyyy}-${mm}-${dd}`;
+    const eveningIso = `${dateOnly}T18:30:00.000Z`;
+
+    await request(app)
+      .post('/api/events')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        eventCode: 'EVE-1',
+        name: 'Evening Concert',
+        venue: 'City Hall',
+        category: 'concert',
+        dateTime: eveningIso,
+        ticketPrice: 750,
+        seatsAvailable: 40,
+      });
+
+    await pool.query(
+      `INSERT INTO events (event_code, name, venue, category, date_time, ticket_price, seats_available)
+       VALUES ('PAST-SEARCH', 'Past Show', 'City Hall', 'concert', $1, 500, 20)`,
+      [pastDate]
+    );
+
+    const res = await request(app)
+      .get(`/api/events/search?startDate=2020-01-01&endDate=${dateOnly}`)
+      .set('Authorization', `Bearer ${userToken}`);
+
+    expect(res.statusCode).toBe(200);
+    const codes = res.body.map((e) => e.event_code);
+    expect(codes).toContain('EVE-1');
+    expect(codes).not.toContain('PAST-SEARCH');
+  });
 });
