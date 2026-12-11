@@ -227,7 +227,7 @@ Create backend/.env.example (committed to Git) and backend/.env (gitignored, wit
 
 Code snippet
 PORT=5000
-JWT_SECRET=change_this_to_a_strong_secret_key
+JWT_SECRET=[REDACTED]
 DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking
 TEST_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking_test
 
@@ -304,7 +304,7 @@ async function initDb() {
     const adminEmail = 'admin@eventbook.com';
     const existing = await pool.query('SELECT id FROM users WHERE email = $1', [adminEmail]);
     if (existing.rows.length === 0) {
-      const hash = await bcrypt.hash('Admin@123', 10);
+      const hash = await bcrypt.hash('[REDACTED]', 10);
       await pool.query(
         'INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4)',
         ['System Admin', adminEmail, hash, 'ADMIN']
@@ -955,7 +955,7 @@ node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('backend/package.js
 
 @'
 PORT=5000
-JWT_SECRET=change_this_to_a_strong_secret_key
+JWT_SECRET=[REDACTED]
 DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking
 TEST_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking_test
 '@ | Set-Content -Path "backend/.env.example" -Encoding UTF8
@@ -1012,7 +1012,7 @@ async function initDb() {
     const adminEmail = 'admin@eventbook.com';
     const existing = await pool.query('SELECT id FROM users WHERE email = $1', [adminEmail]);
     if (existing.rows.length === 0) {
-      const hash = await bcrypt.hash('Admin@123', 10);
+      const hash = await bcrypt.hash('[REDACTED]', 10);
       await pool.query(
         'INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4)',
         ['System Admin', adminEmail, hash, 'ADMIN']
@@ -1554,14 +1554,14 @@ beforeEach(async () => {
   await pool.query('TRUNCATE TABLE bookings, events, users RESTART IDENTITY CASCADE');
 
   // Create Admin directly in DB and log in
-  const adminHash = await bcrypt.hash('Admin@123', 10);
+  const adminHash = await bcrypt.hash('[REDACTED]', 10);
   await pool.query(
     "INSERT INTO users (name, email, password_hash, role) VALUES ('Admin', 'admin@test.com', $1, 'ADMIN')",
     [adminHash]
   );
   const adminLogin = await request(app)
     .post('/api/auth/login')
-    .send({ email: 'admin@test.com', password: 'Admin@123' });
+    .send({ email: 'admin@test.com', password: '[REDACTED]' });
   adminToken = adminLogin.body.token;
 
   // Register normal user
@@ -2828,14 +2828,14 @@ beforeAll(async () => {
 beforeEach(async () => {
   await pool.query('TRUNCATE TABLE bookings, events, users RESTART IDENTITY CASCADE');
 
-  const adminHash = await bcrypt.hash('Admin@123', 10);
+  const adminHash = await bcrypt.hash('[REDACTED]', 10);
   await pool.query(
     "INSERT INTO users (name, email, password_hash, role) VALUES ('Admin', 'admin@test.com', $1, 'ADMIN')",
     [adminHash]
   );
   const adminLogin = await request(app)
     .post('/api/auth/login')
-    .send({ email: 'admin@test.com', password: 'Admin@123' });
+    .send({ email: 'admin@test.com', password: '[REDACTED]' });
   adminToken = adminLogin.body.token;
 
   const u1 = await request(app).post('/api/auth/register').send({
@@ -4241,7 +4241,7 @@ async function seedInitialData() {
   const adminEmail = 'admin@eventbook.com';
   const existingAdmin = await pool.query('SELECT id FROM users WHERE email = $1', [adminEmail]);
   if (existingAdmin.rows.length === 0) {
-    const hash = await bcrypt.hash('Admin@123', 10);
+    const hash = await bcrypt.hash('[REDACTED]', 10);
     await pool.query(
       'INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4)',
       ['System Admin', adminEmail, hash, 'ADMIN']
@@ -4722,7 +4722,7 @@ export default function AuthPage() {
         {!isRegister && (
           <div className="mt-5 rounded-lg bg-slate-50 p-3 text-xs text-slate-600 border border-slate-200">
             <span className="font-semibold text-slate-800">Demo Admin:</span>{' '}
-            <code>admin@eventbook.com</code> / <code>Admin@123</code>
+            <code>admin@eventbook.com</code> / <code>[REDACTED]</code>
           </div>
         )}
       </div>
@@ -5699,7 +5699,7 @@ npm run dev
 Then open http://localhost:5173 in your browser!
 Try:
 
-Logging in as Admin (admin@eventbook.com / Admin@123) → see the 4 seeded events, notice the sold-out T20 event has its Book button disabled, test Add Event, Edit, + Seats, and Book.
+Logging in as Admin (admin@eventbook.com / [REDACTED]) → see the 4 seeded events, notice the sold-out T20 event has its Book button disabled, test Add Event, Edit, + Seats, and Book.
 
 Registering a normal User → test Search/Filter, Book Tickets, and My Bookings → Cancel Booking.
 
@@ -5837,7 +5837,7 @@ Can register a new account, log in, view all upcoming events, search/filter even
 
 Cannot see or use Admin buttons (Add Event, Edit, Delete, + Seats).
 
-Admin (admin@eventbook.com / Admin@123):
+Admin (admin@eventbook.com / [REDACTED]):
 
 Has full access to manage events (Add Event, Edit, Delete, and + Seats).
 
@@ -6428,7 +6428,7 @@ export default function AuthPage() {
   function fillDemoAdmin() {
     setIsRegister(false);
     setEmail('admin@eventbook.com');
-    setPassword('Admin@123');
+    setPassword('[REDACTED]');
     setError('');
   }
 
@@ -6582,7 +6582,7 @@ export default function AuthPage() {
                   <ShieldCheck className="h-3.5 w-3.5 text-indigo-600" />
                   Admin Demo Account
                 </p>
-                <p className="mt-0.5 text-slate-600">admin@eventbook.com / Admin@123</p>
+                <p className="mt-0.5 text-slate-600">admin@eventbook.com / [REDACTED]</p>
               </div>
               <button
                 type="button"
@@ -10202,20 +10202,20 @@ module.exports = { pool, initDb };
 
 $envExample = @'
 PORT=5000
-JWT_SECRET=change_this_to_a_strong_secret_key
+JWT_SECRET=[REDACTED]
 DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking
 TEST_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking_test
 # Optional local demo seeding (set to true for local development only)
 SEED_DEMO_DATA=true
 DEMO_ADMIN_EMAIL=admin@eventbook.com
-DEMO_ADMIN_PASSWORD=Admin@123
+DEMO_ADMIN_PASSWORD=[REDACTED]
 '@
 [System.IO.File]::WriteAllText("$PWD\backend\.env.example", $envExample, $utf8NoBom)
 
 # Append demo seed vars to local .env if missing
 $localEnv = Get-Content "$PWD\backend\.env" -Raw
 if ($localEnv -notmatch 'SEED_DEMO_DATA') {
-  $localEnv = $localEnv.TrimEnd() + "`nSEED_DEMO_DATA=true`nDEMO_ADMIN_EMAIL=admin@eventbook.com`nDEMO_ADMIN_PASSWORD=Admin@123`n"
+  $localEnv = $localEnv.TrimEnd() + "`nSEED_DEMO_DATA=true`nDEMO_ADMIN_EMAIL=admin@eventbook.com`nDEMO_ADMIN_PASSWORD=[REDACTED]`n"
   [System.IO.File]::WriteAllText("$PWD\backend\.env", $localEnv, $utf8NoBom)
 }
 
@@ -11778,12 +11778,12 @@ Edit backend/.env with your local PostgreSQL username, password, and port (defau
 
 Code snippet
 PORT=5000
-JWT_SECRET=change_this_to_a_strong_secret_key
+JWT_SECRET=[REDACTED]
 DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking
 TEST_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking_test
 SEED_DEMO_DATA=true
 DEMO_ADMIN_EMAIL=admin@eventbook.com
-DEMO_ADMIN_PASSWORD=Admin@123
+DEMO_ADMIN_PASSWORD=[REDACTED]
 
 
 Note: Demo admin and sample event seeding only runs when SEED_DEMO_DATA=true and DEMO_ADMIN_EMAIL / DEMO_ADMIN_PASSWORD are explicitly set in your local .env.
@@ -13200,12 +13200,12 @@ Update backend/.env with your local PostgreSQL credentials and port (default 543
 
 Code snippet
 PORT=5000
-JWT_SECRET=change_this_to_a_strong_secret_key
+JWT_SECRET=[REDACTED]
 DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking
 TEST_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/event_booking_test
 SEED_DEMO_DATA=true
 DEMO_ADMIN_EMAIL=admin@eventbook.com
-DEMO_ADMIN_PASSWORD=Admin@123
+DEMO_ADMIN_PASSWORD=[REDACTED]
 
 
 Demo admin and sample event seeding only runs when SEED_DEMO_DATA=true and DEMO_ADMIN_EMAIL / DEMO_ADMIN_PASSWORD are configured in your local .env.
