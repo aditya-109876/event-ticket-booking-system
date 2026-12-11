@@ -49,7 +49,7 @@ export default function AuthPage() {
         <div className="max-w-md space-y-6">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide">
             <Sparkles className="h-3.5 w-3.5" />
-            Live Concerts • Conferences • Sports • Theatre
+            Live Concerts â€¢ Conferences â€¢ Sports â€¢ Theatre
           </span>
           <h1 className="text-4xl font-extrabold leading-tight">
             Book unforgettable live experiences in seconds.
@@ -74,11 +74,11 @@ export default function AuthPage() {
           </div>
         </div>
 
-        <p className="text-xs text-indigo-200">EventBook • Full-Stack Event Ticket Booking System</p>
+        <p className="text-xs text-indigo-200">EventBook â€¢ Full-Stack Event Ticket Booking System</p>
       </div>
 
       {/* Right Auth Form */}
-      <div className="flex items-center justify-center bg-slate-50 px-4 py-12">
+      <div className="flex items-center justify-center bg-slate-50 px-4 pt-16 pb-10 lg:py-12">
         <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
           <div className="mb-6 flex flex-col items-center text-center">
             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow lg:hidden">
