@@ -1,16 +1,25 @@
 import { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import AuthPage from './pages/AuthPage';
 import EventsDashboard from './pages/EventsDashboard';
 import MyBookings from './pages/MyBookings';
 import Navbar from './components/Navbar';
+import ThemeToggle from './components/ThemeToggle';
 
 function AppShell() {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('events');
 
   if (!user) {
-    return <AuthPage />;
+    return (
+      <div className="relative">
+        <div className="fixed right-4 top-4 z-40">
+          <ThemeToggle />
+        </div>
+        <AuthPage />
+      </div>
+    );
   }
 
   return (
@@ -25,8 +34,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AppShell />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <AppShell />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
