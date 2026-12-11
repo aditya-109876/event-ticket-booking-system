@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Search, Plus, RotateCcw, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Search, Plus, RotateCcw, CheckCircle2, AlertCircle, Calendar, Ticket, Layers } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import EventCard from '../components/EventCard';
@@ -16,6 +16,14 @@ const emptyFilters = {
   startDate: '',
   endDate: '',
 };
+
+const quickCategories = [
+  { label: 'All Events', value: '' },
+  { label: 'Concerts', value: 'concert' },
+  { label: 'Conferences', value: 'conference' },
+  { label: 'Sports', value: 'sports' },
+  { label: 'Theatre', value: 'theatre' },
+];
 
 export default function EventsDashboard() {
   const { isAdmin } = useAuth();
@@ -58,6 +66,12 @@ export default function EventsDashboard() {
     fetchEvents(filters);
   }
 
+  function handleQuickCategory(catValue) {
+    const next = { ...filters, category: catValue };
+    setFilters(next);
+    fetchEvents(next);
+  }
+
   function handleReset() {
     setFilters(emptyFilters);
     fetchEvents(emptyFilters);
@@ -84,23 +98,72 @@ export default function EventsDashboard() {
     fetchEvents();
   }
 
+  const totalSeats = events.reduce((sum, ev) => sum + Number(ev.seats_available || 0), 0);
+  const uniqueCategories = new Set(events.map((ev) => ev.category)).size;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Upcoming Events</h1>
-          <p className="text-sm text-slate-500">Discover and book tickets for upcoming live experiences</p>
+      {/* Hero Banner */}
+      <div className="mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-violet-600 p-6 text-white shadow-lg sm:p-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide">
+              Live Ticketing Platform
+            </span>
+            <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">Explore Upcoming Events</h1>
+            <p className="mt-1 max-w-xl text-sm text-indigo-100">
+              Filter by category, venue, date, or price—and lock in your seats instantly with real-time availability.
+            </p>
+          </div>
+
+          {isAdmin && (
+            <button
+              onClick={() => setShowCreateModal(true)}
+              className="inline-flex items-center gap-2 self-start rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow-md transition hover:bg-indigo-50 cursor-pointer"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Add New Event</span>
+            </button>
+          )}
         </div>
 
-        {isAdmin && (
+        <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/15 pt-5 sm:max-w-lg">
+          <div className="rounded-xl bg-white/10 px-3 py-2.5 backdrop-blur-xs">
+            <p className="flex items-center gap-1.5 text-xs text-indigo-100">
+              <Calendar className="h-3.5 w-3.5" /> Events
+            </p>
+            <p className="mt-0.5 text-xl font-bold">{events.length}</p>
+          </div>
+          <div className="rounded-xl bg-white/10 px-3 py-2.5 backdrop-blur-xs">
+            <p className="flex items-center gap-1.5 text-xs text-indigo-100">
+              <Ticket className="h-3.5 w-3.5" /> Open Seats
+            </p>
+            <p className="mt-0.5 text-xl font-bold">{totalSeats}</p>
+          </div>
+          <div className="rounded-xl bg-white/10 px-3 py-2.5 backdrop-blur-xs">
+            <p className="flex items-center gap-1.5 text-xs text-indigo-100">
+              <Layers className="h-3.5 w-3.5" /> Categories
+            </p>
+            <p className="mt-0.5 text-xl font-bold">{uniqueCategories}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Category Pills */}
+      <div className="mb-4 flex flex-wrap gap-2">
+        {quickCategories.map((cat) => (
           <button
-            onClick={() => setShowCreateModal(true)}
-            className="inline-flex items-center gap-2 self-start rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 cursor-pointer"
+            key={cat.label}
+            onClick={() => handleQuickCategory(cat.value)}
+            className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
+              filters.category === cat.value
+                ? 'bg-indigo-600 text-white shadow-xs'
+                : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+            }`}
           >
-            <Plus className="h-4 w-4" />
-            <span>Add Event</span>
+            {cat.label}
           </button>
-        )}
+        ))}
       </div>
 
       {notice && (
@@ -122,6 +185,7 @@ export default function EventsDashboard() {
         </div>
       )}
 
+      {/* Search & Filter Panel */}
       <form
         onSubmit={handleSearch}
         className="mb-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
@@ -132,19 +196,19 @@ export default function EventsDashboard() {
             placeholder="Search event name..."
             value={filters.name}
             onChange={(e) => setFilters({ ...filters, name: e.target.value })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
           />
           <input
             type="text"
             placeholder="Venue / city..."
             value={filters.venue}
             onChange={(e) => setFilters({ ...filters, venue: e.target.value })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
           />
           <select
             value={filters.category}
             onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
           >
             <option value="">All Categories</option>
             <option value="concert">Concert</option>
@@ -159,7 +223,7 @@ export default function EventsDashboard() {
               placeholder="Min ₹"
               value={filters.minPrice}
               onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
             />
             <input
               type="number"
@@ -167,35 +231,35 @@ export default function EventsDashboard() {
               placeholder="Max ₹"
               value={filters.maxPrice}
               onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
             />
           </div>
           <input
             type="date"
             value={filters.startDate}
             onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
             title="Start Date"
           />
           <input
             type="date"
             value={filters.endDate}
             onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
             title="End Date"
           />
           <div className="flex gap-2 sm:col-span-2">
             <button
               type="submit"
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 cursor-pointer"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 cursor-pointer"
             >
               <Search className="h-4 w-4" />
-              <span>Filter Events</span>
+              <span>Apply Filters</span>
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="flex items-center justify-center gap-1 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+              className="flex items-center justify-center gap-1 rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
               <span>Reset</span>
