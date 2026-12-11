@@ -1,8 +1,11 @@
 import { useState } from 'react';
-import { X, Ticket, AlertCircle, CheckCircle2, PartyPopper, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { X, Ticket, AlertCircle, CheckCircle2, PartyPopper, ArrowLeft, ShieldCheck, Download } from 'lucide-react';
 import { apiRequest } from '../api/client';
+import { useAuth } from '../context/AuthContext';
+import { openPrintableReceipt } from '../utils/receipt';
 
 export default function BookModal({ event, onClose, onSuccess }) {
+  const { user } = useAuth();
   const [step, setStep] = useState('select'); // 'select' | 'confirm' | 'success'
   const [tickets, setTickets] = useState(1);
   const [confirmedBooking, setConfirmedBooking] = useState(null);
@@ -175,7 +178,7 @@ export default function BookModal({ event, onClose, onSuccess }) {
           </>
         )}
 
-        {/* STEP 3: Animated Congratulations Popup */}
+        {/* STEP 3: Animated Congratulations Popup + Instant Download Ticket */}
         {step === 'success' && (
           <div className="py-3 text-center">
             <div className="relative mx-auto mb-4 flex h-20 w-20 items-center justify-center">
@@ -198,17 +201,27 @@ export default function BookModal({ event, onClose, onSuccess }) {
                 {ticketCount} Seat(s) • ₹{Number(confirmedBooking?.total_price ?? totalPrice).toLocaleString('en-IN')}
               </p>
               <p className="mt-1 text-xs text-emerald-700">
-                You can download your printable e-ticket anytime from My Bookings.
+                Download your e-ticket now or anytime later from My Bookings.
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={handleFinish}
-              className="w-full rounded-xl bg-teal-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 cursor-pointer"
-            >
-              Awesome, Done!
-            </button>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => openPrintableReceipt({ booking: confirmedBooking, event, user })}
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-teal-200 bg-teal-50 py-2.5 text-sm font-semibold text-teal-700 hover:bg-teal-100 cursor-pointer"
+              >
+                <Download className="h-4 w-4" />
+                <span>Download Ticket</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleFinish}
+                className="flex-1 rounded-xl bg-teal-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 cursor-pointer"
+              >
+                Done
+              </button>
+            </div>
           </div>
         )}
       </div>
