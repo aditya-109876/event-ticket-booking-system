@@ -24,17 +24,17 @@ async function searchEvents({ name, venue, category, startDate, endDate, minPric
 
   if (startDate) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(startDate.trim())) {
-      conditions.push(`(date_time AT TIME ZONE 'UTC') >= ${idx++}::date`);
+      conditions.push(`(date_time AT TIME ZONE 'UTC') >= $${idx++}::date`);
       values.push(startDate.trim());
     } else {
-      conditions.push(`date_time >= ${idx++}`);
+      conditions.push(`date_time >= $${idx++}`);
       values.push(startDate);
     }
   }
 
   if (endDate) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(endDate.trim())) {
-      conditions.push(`(date_time AT TIME ZONE 'UTC') < (${idx++}::date + INTERVAL '1 day')`);
+      conditions.push(`(date_time AT TIME ZONE 'UTC') < ($${idx++}::date + INTERVAL '1 day')`);
       values.push(endDate.trim());
     } else {
       conditions.push(`date_time <= $${idx++}`);
