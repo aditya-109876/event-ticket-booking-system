@@ -37,7 +37,7 @@ async function searchEvents({ name, venue, category, startDate, endDate, minPric
       conditions.push(`(date_time AT TIME ZONE 'UTC') < ($${idx++}::date + INTERVAL '1 day')`);
       values.push(endDate.trim());
     } else {
-      conditions.push(`date_time <= $${idx++}`);
+      conditions.push(`date_time < $${idx++}`);
       values.push(endDate);
     }
   }
@@ -79,19 +79,7 @@ async function createEvent({ eventCode, name, venue, category, dateTime, ticketP
   return result.rows[0];
 }
 
-async function updateEvent(id, { eventCode, name, venue, category, dateTime, ticketPrice, seatsAvailable }) {
-  if (seatsAvailable !== undefined) {
-    const result = await pool.query(
-      `UPDATE events
-       SET event_code = $1, name = $2, venue = $3, category = $4,
-           date_time = $5, ticket_price = $6, seats_available = $7
-       WHERE id = $8
-       RETURNING *`,
-      [eventCode, name, venue, category, dateTime, ticketPrice, seatsAvailable, id]
-    );
-    return result.rows[0] || null;
-  }
-
+async function updateEvent(id, { eventCode, name, venue, category, dateTime, ticketPrice }) {
   const result = await pool.query(
     `UPDATE events
      SET event_code = $1, name = $2, venue = $3, category = $4,

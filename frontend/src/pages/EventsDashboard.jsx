@@ -45,7 +45,16 @@ export default function EventsDashboard() {
       const f = activeFilters ?? filters;
       const params = new URLSearchParams();
       Object.entries(f).forEach(([k, v]) => {
-        if (v !== '') params.append(k, v);
+        if (v === '') return;
+        if (k === 'startDate') {
+          const [y, m, d] = v.split('-').map(Number);
+          params.append(k, new Date(y, m - 1, d, 0, 0, 0, 0).toISOString());
+        } else if (k === 'endDate') {
+          const [y, m, d] = v.split('-').map(Number);
+          params.append(k, new Date(y, m - 1, d + 1, 0, 0, 0, 0).toISOString());
+        } else {
+          params.append(k, v);
+        }
       });
       const url = params.toString() ? `/events/search?${params.toString()}` : '/events';
       const data = await apiRequest(url);

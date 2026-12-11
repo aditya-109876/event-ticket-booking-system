@@ -104,7 +104,6 @@ describe('Bookings & Seats API', () => {
         category: 'concert',
         dateTime: futureDate,
         ticketPrice: 900,
-        seatsAvailable: 8,
       });
 
     const myBookings = await request(app)

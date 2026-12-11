@@ -208,7 +208,6 @@ describe('Events API (/api/events)', () => {
         category: 'theatre',
         dateTime: futureDate1,
         ticketPrice: 1000,
-        seatsAvailable: 50,
       });
     expect(updated.statusCode).toBe(200);
     expect(updated.body.name).toBe('Updated Show');
@@ -223,7 +222,6 @@ describe('Events API (/api/events)', () => {
         category: 'theatre',
         dateTime: futureDate1,
         ticketPrice: 1000,
-        seatsAvailable: 50,
       });
     expect(conflict.statusCode).toBe(409);
   });

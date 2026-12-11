@@ -13,7 +13,7 @@ function validateEventPayload(data, { requireSeats = true } = {}) {
   if (ticketPrice === undefined || Number(ticketPrice) < 0 || Number.isNaN(Number(ticketPrice))) {
     throw new AppError('Ticket price must be a non-negative number', 400);
   }
-  if (requireSeats || (seatsAvailable !== undefined && seatsAvailable !== '')) {
+  if (requireSeats) {
     if (!Number.isInteger(Number(seatsAvailable)) || Number(seatsAvailable) < 0) {
       throw new AppError('Seats available must be a non-negative whole number', 400);
     }
@@ -48,6 +48,13 @@ async function searchEvents(filters) {
 }
 
 async function updateEvent(id, data) {
+  if (data.seatsAvailable !== undefined) {
+    throw new AppError(
+      'Seat inventory cannot be modified via event update; use POST /api/events/:id/add-seats instead',
+      400
+    );
+  }
+
   const event = await eventRepository.findById(id);
   if (!event) {
     throw new AppError('Event not found', 404);
@@ -60,7 +67,6 @@ async function updateEvent(id, data) {
     throw new AppError('Event code already exists', 409);
   }
 
-  const hasSeats = data.seatsAvailable !== undefined && data.seatsAvailable !== '';
   return eventRepository.updateEvent(id, {
     eventCode: code,
     name: data.name.trim(),
@@ -68,7 +74,6 @@ async function updateEvent(id, data) {
     category: data.category.trim().toLowerCase(),
     dateTime: data.dateTime,
     ticketPrice: Number(data.ticketPrice),
-    seatsAvailable: hasSeats ? Number(data.seatsAvailable) : undefined,
   });
 }
 
