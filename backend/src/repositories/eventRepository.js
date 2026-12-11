@@ -18,21 +18,25 @@ async function findAllUpcoming() {
 }
 
 async function searchEvents({ name, venue, category, startDate, endDate, minPrice, maxPrice }) {
-  const conditions = [];
+  const conditions = ['date_time > NOW()'];
   const values = [];
   let idx = 1;
 
-  if (!startDate) {
-    conditions.push('date_time > NOW()');
-  } else {
+  if (startDate) {
     conditions.push(`date_time >= $${idx++}`);
     values.push(startDate);
   }
 
   if (endDate) {
-    conditions.push(`date_time <= $${idx++}`);
-    values.push(endDate);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(endDate.trim())) {
+      conditions.push(`date_time < ($${idx++}::date + INTERVAL '1 day')`);
+      values.push(endDate.trim());
+    } else {
+      conditions.push(`date_time <= $${idx++}`);
+      values.push(endDate);
+    }
   }
+
   if (name) {
     conditions.push(`name ILIKE $${idx++}`);
     values.push(`%${name.trim()}%`);
@@ -54,7 +58,7 @@ async function searchEvents({ name, venue, category, startDate, endDate, minPric
     values.push(Number(maxPrice));
   }
 
-  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+  const whereClause = `WHERE ${conditions.join(' AND ')}`;
   const query = `SELECT * FROM events ${whereClause} ORDER BY date_time ASC`;
   const result = await pool.query(query, values);
   return result.rows;
@@ -71,13 +75,25 @@ async function createEvent({ eventCode, name, venue, category, dateTime, ticketP
 }
 
 async function updateEvent(id, { eventCode, name, venue, category, dateTime, ticketPrice, seatsAvailable }) {
+  if (seatsAvailable !== undefined) {
+    const result = await pool.query(
+      `UPDATE events
+       SET event_code = $1, name = $2, venue = $3, category = $4,
+           date_time = $5, ticket_price = $6, seats_available = $7
+       WHERE id = $8
+       RETURNING *`,
+      [eventCode, name, venue, category, dateTime, ticketPrice, seatsAvailable, id]
+    );
+    return result.rows[0] || null;
+  }
+
   const result = await pool.query(
     `UPDATE events
      SET event_code = $1, name = $2, venue = $3, category = $4,
-         date_time = $5, ticket_price = $6, seats_available = $7
-     WHERE id = $8
+         date_time = $5, ticket_price = $6
+     WHERE id = $7
      RETURNING *`,
-    [eventCode, name, venue, category, dateTime, ticketPrice, seatsAvailable, id]
+    [eventCode, name, venue, category, dateTime, ticketPrice, id]
   );
   return result.rows[0] || null;
 }

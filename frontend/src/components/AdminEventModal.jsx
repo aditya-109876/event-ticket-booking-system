@@ -39,7 +39,7 @@ export default function AdminEventModal({ event, onClose, onSuccess }) {
         category: form.category,
         dateTime: new Date(form.dateTime).toISOString(),
         ticketPrice: Number(form.ticketPrice),
-        seatsAvailable: Number(form.seatsAvailable),
+        ...(isEdit ? {} : { seatsAvailable: Number(form.seatsAvailable) }),
       };
 
       if (isEdit) {
@@ -141,7 +141,7 @@ export default function AdminEventModal({ event, onClose, onSuccess }) {
             />
           </div>
 
-          <div>
+          <div className={isEdit ? 'sm:col-span-2' : ''}>
             <label className="mb-1 block text-xs font-medium text-slate-700">Ticket Price (₹)</label>
             <input
               type="number"
@@ -154,18 +154,24 @@ export default function AdminEventModal({ event, onClose, onSuccess }) {
             />
           </div>
 
-          <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">Seats Available</label>
-            <input
-              type="number"
-              min={0}
-              step={1}
-              required
-              value={form.seatsAvailable}
-              onChange={(e) => updateField('seatsAvailable', e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-          </div>
+          {!isEdit ? (
+            <div>
+              <label className="mb-1 block text-xs font-medium text-slate-700">Seats Available</label>
+              <input
+                type="number"
+                min={0}
+                step={1}
+                required
+                value={form.seatsAvailable}
+                onChange={(e) => updateField('seatsAvailable', e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              />
+            </div>
+          ) : (
+            <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500 sm:col-span-2">
+              Live seat count ({event.seats_available}) is preserved during edits. Use the <strong>+ Seats</strong> button to add seats safely.
+            </p>
+          )}
 
           <div className="flex flex-col-reverse gap-2 pt-2 sm:col-span-2 sm:flex-row sm:justify-end">
             <button

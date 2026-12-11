@@ -1,7 +1,7 @@
 const eventRepository = require('../repositories/eventRepository');
 const AppError = require('../utils/AppError');
 
-function validateEventPayload(data) {
+function validateEventPayload(data, { requireSeats = true } = {}) {
   const { eventCode, name, venue, category, dateTime, ticketPrice, seatsAvailable } = data;
   if (!eventCode || !eventCode.trim()) throw new AppError('Event code is required', 400);
   if (!name || !name.trim()) throw new AppError('Event name is required', 400);
@@ -13,13 +13,15 @@ function validateEventPayload(data) {
   if (ticketPrice === undefined || Number(ticketPrice) < 0 || Number.isNaN(Number(ticketPrice))) {
     throw new AppError('Ticket price must be a non-negative number', 400);
   }
-  if (!Number.isInteger(Number(seatsAvailable)) || Number(seatsAvailable) < 0) {
-    throw new AppError('Seats available must be a non-negative whole number', 400);
+  if (requireSeats || (seatsAvailable !== undefined && seatsAvailable !== '')) {
+    if (!Number.isInteger(Number(seatsAvailable)) || Number(seatsAvailable) < 0) {
+      throw new AppError('Seats available must be a non-negative whole number', 400);
+    }
   }
 }
 
 async function createEvent(data) {
-  validateEventPayload(data);
+  validateEventPayload(data, { requireSeats: true });
   const code = data.eventCode.trim();
   const existing = await eventRepository.findByCode(code);
   if (existing) {
@@ -51,13 +53,14 @@ async function updateEvent(id, data) {
     throw new AppError('Event not found', 404);
   }
 
-  validateEventPayload(data);
+  validateEventPayload(data, { requireSeats: false });
   const code = data.eventCode.trim();
   const existingWithCode = await eventRepository.findByCode(code);
   if (existingWithCode && existingWithCode.id !== Number(id)) {
     throw new AppError('Event code already exists', 409);
   }
 
+  const hasSeats = data.seatsAvailable !== undefined && data.seatsAvailable !== '';
   return eventRepository.updateEvent(id, {
     eventCode: code,
     name: data.name.trim(),
@@ -65,7 +68,7 @@ async function updateEvent(id, data) {
     category: data.category.trim().toLowerCase(),
     dateTime: data.dateTime,
     ticketPrice: Number(data.ticketPrice),
-    seatsAvailable: Number(data.seatsAvailable),
+    seatsAvailable: hasSeats ? Number(data.seatsAvailable) : undefined,
   });
 }
 

@@ -10,14 +10,19 @@ const connectionString =
 const pool = new Pool({ connectionString });
 
 async function seedInitialData() {
-  const adminEmail = 'admin@eventbook.com';
-  const existingAdmin = await pool.query('SELECT id FROM users WHERE email = $1', [adminEmail]);
-  if (existingAdmin.rows.length === 0) {
-    const hash = await bcrypt.hash('Admin@123', 10);
-    await pool.query(
-      'INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4)',
-      ['System Admin', adminEmail, hash, 'ADMIN']
-    );
+  const adminEmail = process.env.DEMO_ADMIN_EMAIL;
+  const adminPassword = process.env.DEMO_ADMIN_PASSWORD;
+
+  if (adminEmail && adminPassword) {
+    const normalizedEmail = adminEmail.trim().toLowerCase();
+    const existingAdmin = await pool.query('SELECT id FROM users WHERE email = $1', [normalizedEmail]);
+    if (existingAdmin.rows.length === 0) {
+      const hash = await bcrypt.hash(adminPassword, 10);
+      await pool.query(
+        'INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, $4)',
+        ['System Admin', normalizedEmail, hash, 'ADMIN']
+      );
+    }
   }
 
   const existingEvents = await pool.query('SELECT COUNT(*)::int AS count FROM events');
@@ -73,7 +78,7 @@ async function initDb() {
     );
   `);
 
-  if (process.env.NODE_ENV !== 'test') {
+  if (process.env.NODE_ENV !== 'test' && process.env.SEED_DEMO_DATA === 'true') {
     await seedInitialData();
   }
 }
