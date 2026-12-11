@@ -11,6 +11,7 @@ import {
   Receipt,
   AlertTriangle,
   X,
+  XCircle,
 } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -133,6 +134,7 @@ export default function MyBookings() {
 
   const confirmedBookings = bookings.filter((b) => b.status === 'confirmed');
   const activeTickets = confirmedBookings.reduce((sum, b) => sum + Number(b.tickets || 0), 0);
+  const cancelledTickets = bookings.filter((b) => b.status === 'cancelled').reduce((sum, b) => sum + Number(b.tickets || 0), 0);
   const totalSpent = confirmedBookings.reduce((sum, b) => sum + Number(b.total_price || 0), 0);
 
   return (
@@ -143,7 +145,7 @@ export default function MyBookings() {
       </div>
 
       {/* Summary Stats Row */}
-      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
             <Receipt className="h-5 w-5" />
@@ -161,6 +163,17 @@ export default function MyBookings() {
           <div>
             <p className="text-xs text-slate-500">Active Tickets</p>
             <p className="text-xl font-bold text-slate-900">{activeTickets}</p>
+          </div>
+        </div>
+
+
+        <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+            <XCircle className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-xs text-slate-500">Cancelled Tickets</p>
+            <p className="text-xl font-bold text-slate-900">{cancelledTickets}</p>
           </div>
         </div>
 
