@@ -1,5 +1,13 @@
 # Event Ticket Booking System
 
+[![Test and build](https://github.com/aditya-109876/event-ticket-booking-system/actions/workflows/ci.yml/badge.svg)](https://github.com/aditya-109876/event-ticket-booking-system/actions/workflows/ci.yml)
+
+## Live Demo
+- **Web App:** [https://event-ticket-booking-system-ashy.vercel.app/](https://event-ticket-booking-system-ashy.vercel.app/)
+- **API Health Check:** [https://event-booking-api-lemon.vercel.app/api/health](https://event-booking-api-lemon.vercel.app/api/health)
+
+Register as a user to book tickets, view your receipt, and cancel a booking. To try the admin controls, choose Auto-Fill on the login page, then click Sign In. The demo uses disposable event data.
+
 A full-stack Event Ticket Booking System built with **Node.js, Express, PostgreSQL, React, Vite, and Tailwind CSS**, developed following strict **Test-Driven Development (Red -> Green -> Refactor)**.
 
 ## Tech Stack
