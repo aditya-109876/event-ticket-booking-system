@@ -250,20 +250,28 @@ export default function EventsDashboard() {
               className="rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
             />
           </div>
-          <input
-            type="date"
-            value={filters.startDate}
-            onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-            title="Start Date"
-          />
-          <input
-            type="date"
-            value={filters.endDate}
-            onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-            title="End Date"
-          />
+          <div className="grid grid-cols-2 gap-2 sm:col-span-2">
+            <input
+              type={filters.startDate ? 'date' : 'text'}
+              placeholder="Date (From)"
+              onFocus={(e) => { e.target.type = 'date'; }}
+              onBlur={(e) => { if (!e.target.value) e.target.type = 'text'; }}
+              value={filters.startDate}
+              onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              title="Date (From)"
+            />
+            <input
+              type={filters.endDate ? 'date' : 'text'}
+              placeholder="Date (To)"
+              onFocus={(e) => { e.target.type = 'date'; }}
+              onBlur={(e) => { if (!e.target.value) e.target.type = 'text'; }}
+              value={filters.endDate}
+              onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
+              title="Date (To)"
+            />
+          </div>
           <div className="flex gap-2 sm:col-span-2">
             <button
               type="submit"

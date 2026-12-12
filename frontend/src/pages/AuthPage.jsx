@@ -22,7 +22,11 @@ export default function AuthPage() {
         await login(email, password);
       }
     } catch (err) {
-      setError(err.message);
+      if (!isRegister && /invalid credentials/i.test(err.message)) {
+        setError('No account found or invalid email/password. Please register first if you are new.');
+      } else {
+        setError(err.message);
+      }
     } finally {
       setLoading(false);
     }
