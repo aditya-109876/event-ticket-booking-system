@@ -159,3 +159,11 @@ npm run build
   - Troubleshooting Windows PowerShell UTF-8 BOM and console encoding pitfalls.
 - **Personal Reflection:** The code review helped me catch a concurrent seat-count overwrite bug I had missed, and I verified the fix end-to-end by keeping an admin edit form open while a second user booked two tickets.
 - **Verification & Ownership:** Every feature, test suite, fresh-clone `npm ci` build, and two-browser end-to-end walkthrough was executed and verified locally on my machine against real PostgreSQL databases. All AI-assisted commits carry the `Co-authored-by: Gemini <gemini@users.noreply.github.com>` trailer, and the complete, unedited AI chat transcripts are included in the `prompts/` directory.
+
+### AI Assistance Clarification
+
+Gemini was my primary AI pair-programming assistant during implementation, test development, debugging and deployment.
+
+I also used ChatGPT for initial project planning, independent code reviews, identifying potential edge cases, reviewing assessment compliance, checking sensitive information in AI transcripts and performing final submission verification.
+
+Earlier commits credit Gemini as the primary implementation assistant. ChatGPT also contributed through planning and review, as documented in the submitted conversation histories.
